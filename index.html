@@ -159,7 +159,7 @@ footer strong{color:#fff;font:600 16px Oswald,sans-serif;display:block;margin-bo
    <div class="logo" aria-label="2R Asesorías Integrales"><i></i><div><b>2<span>R</span></b><small>ASESORÍAS</small><small>INTEGRALES</small></div></div>
    <div class="who"><strong>ZOG SAS</strong>Informe de gestión · <span id="perTxt">enero a noviembre de 2026</span></div>
   </div>
-  <h1 id="headline">Los restaurantes solo cierran en positivo gracias al arriendo, y la obra se llevó buena parte de su caja</h1>
+  <h1 id="headline">La operación de los restaurantes pierde plata, el ingreso por arriendo deja el año en positivo y la obra se llevó buena parte de la caja</h1>
   <p class="lead" id="lead">Cifras recalculadas por 2R a partir del libro INFORME ZOG 2026. Separamos la operación de los restaurantes, la administración y la obra, que en el Excel aparecen mezcladas.</p>
   <div class="kpis" id="kpis"></div>
  </div>
@@ -178,12 +178,12 @@ footer strong{color:#fff;font:600 16px Oswald,sans-serif;display:block;margin-bo
 <div class="load band" id="loading">Cargando datos del informe…</div>
 
 <section class="view band" id="v-resumen"><div class="wrap">
- <div class="sec-h"><div class="n">1</div><div><h2 id="rs-h">Resumen del periodo</h2><p>Puente desde las ventas hasta el resultado operativo, con la información consolidada de la hoja GENERAL. Excluimos el impuesto al consumo (entra y sale igual), las propinas (son de los trabajadores) y la obra (es inversión, no gasto del mes).</p></div></div>
+ <div class="sec-h"><div class="n">1</div><div><h2 id="rs-h">Resumen del periodo</h2><p>Puente desde las ventas hasta el resultado operativo, con la información consolidada de la hoja GENERAL. Excluimos el impuesto al consumo (entra y sale igual), las propinas (son de los trabajadores) y la obra (es inversión, no gasto del mes). El arriendo es un ingreso de ZOG: la empresa no paga arriendo por sus locales.</p></div></div>
  <div class="grid2">
   <div class="pan"><h3>Del peso vendido al resultado</h3><p class="sub">Millones de pesos, acumulado del periodo</p><div class="wf" id="wf"></div></div>
   <div class="pan"><h3>Lo que dejó la operación frente a lo que pagó para la obra</h3><p class="sub">Millones de pesos. Los pagos a la obra salen de la hoja OBRA, fila "Pagos restaurante" (sin dato de noviembre)</p><div class="fig s" id="c-vs"></div><p class="note" id="vs-note"></p></div>
  </div>
- <div class="pan" style="margin-top:28px"><h3>Resultado operativo mes a mes</h3><p class="sub">Restaurantes + administración + arriendo, sin obra. Pase el cursor o toque una barra para ver el detalle</p><div class="fig" id="c-res"></div><div class="leg"><span><i style="background:var(--blk)"></i>Resultado positivo</span><span><i style="background:var(--red)"></i>Resultado negativo</span><span><i class="ln" style="background:var(--soft)"></i>Ventas (escala derecha)</span></div></div>
+ <div class="pan" style="margin-top:28px"><h3>Resultado operativo mes a mes</h3><p class="sub">Restaurantes + administración + ingreso por arriendo, sin obra. Pase el cursor o toque una barra para ver el detalle</p><div class="fig" id="c-res"></div><div class="leg"><span><i style="background:var(--blk)"></i>Resultado positivo</span><span><i style="background:var(--red)"></i>Resultado negativo</span><span><i class="ln" style="background:var(--soft)"></i>Ventas (escala derecha)</span></div></div>
 </div></section>
 
 <section class="view band" id="v-sedes"><div class="wrap">
@@ -358,17 +358,17 @@ function core(){
 function renderKpis(c){
  const vv=c.ventas/c.v25-1;
  const k=[['Ventas de los restaurantes',M(c.ventas,0),`<b class="${vv>=0?'up':''}">${vv>=0?'+':''}${P(vv)}</b> frente a 2025`],
-  ['Resultado operativo',M(c.res,1),`${P(c.res/c.ventas)} de las ventas · sin arriendo: <b>${M(c.rest,1)}</b>`],
+  ['Resultado operativo',M(c.res,1),`${P(c.res/c.ventas)} de las ventas · sin el ingreso por arriendo: <b>${M(c.rest,1)}</b>`],
   ['Costo de alimentos',P(c.cats['Alimentos']/c.ventas),'de cada peso vendido'],
   ['Costo de personal',P(c.cats['Personal']/c.ventas),`${M(c.cats['Personal'],0)} con horas extra y turnos`],
   ['Pagado a la obra por el restaurante',M(c.pag,0),st.m1>9?'enero a octubre: noviembre sin dato':'en el periodo']];
  $('#kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="lab">${x[0]}</div><div class="num">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
  $('#perTxt').textContent=perTxt();
- $('#headline').textContent=c.rest<0&&c.res>0?'Los restaurantes solo cierran en positivo gracias al arriendo, y la obra se llevó buena parte de su caja':c.res<0?'La operación cerró el periodo en pérdida, y además el restaurante siguió pagando la obra':'La operación dejó resultado positivo, pero la obra se llevó más caja de la que se generó';
+ $('#headline').textContent=c.rest<0&&c.res>0?'La operación de los restaurantes pierde plata, el ingreso por arriendo deja el año en positivo y la obra se llevó buena parte de la caja':c.res<0?'La operación cerró el periodo en pérdida, y además el restaurante siguió pagando la obra':'La operación dejó resultado positivo, pero la obra se llevó más caja de la que se generó';
 }
 
 function renderResumen(c){
- $('#rs-h').textContent=`Por cada $100 vendidos quedaron $${nf(1).format(c.res/c.ventas*100)} de resultado operativo, y $${nf(1).format(c.arr/c.ventas*100)} vinieron del arriendo`;
+ $('#rs-h').textContent=`Por cada $100 vendidos quedaron $${nf(1).format(c.res/c.ventas*100)} de resultado operativo, y $${nf(1).format(c.arr/c.ventas*100)} vinieron del ingreso por arriendo`;
  const order=['Alimentos','Personal','Servicios públicos','Impuestos e IVA no descontable','Gastos financieros','Otros gastos operativos'];
  const steps=[{l:'Ventas restaurantes',v:c.ventas,t:1}].concat(order.map(o=>({l:o,v:-(c.cats[o]||0)}))).concat([{l:'Resultado restaurantes',v:c.rest,t:1},{l:'Ingreso por arriendo',v:c.arr},{l:'Resultado operativo',v:c.res,t:1}]);
  let run=0;const pts=[];steps.forEach(s=>{if(s.t){pts.push([0,s.v]);run=s.v}else{pts.push([run,run+s.v]);run+=s.v}});
@@ -380,7 +380,7 @@ function renderResumen(c){
  $('#vs-note').textContent=gap>0?`El restaurante pagó para la obra ${M(gap,0)} más de lo que generó la operación. Esa diferencia tuvo que salir de saldos de caja, préstamos u otros ingresos.`:`La operación cubrió los pagos a la obra con ${M(-gap,0)} de margen.`;
  const L=rng(MES.map((m,i)=>m)),G=D.general;
  setChart('c-res',{title:'Resultado operativo mensual',labels:L,tipL:rng(MESL),bars:[{name:'Resultado operativo',vals:rng(c.m),color:v=>v<0?'var(--red)':'var(--blk)'}],lines:[{name:'Ventas',vals:rng(G.ventas),color:'var(--soft)',right:1,w:2}],right:1,
-  extra:i=>{const j=i+st.m0;return `<div>Arriendo: <b>${M(G.arriendo[j])}</b></div><div>Gastos operativos: <b>${M(G.gastos_op[j])}</b></div>`}});
+  extra:i=>{const j=i+st.m0;return `<div>Ingreso por arriendo: <b>${M(G.arriendo[j])}</b></div><div>Gastos operativos: <b>${M(G.gastos_op[j])}</b></div>`}});
 }
 
 function sedeCalc(){
@@ -475,7 +475,7 @@ $('#he-q').addEventListener('input',renderHE);$('#pv-q').addEventListener('input
 /* ---------- hallazgos ---------- */
 const HZ=[
  {p:'Crítico',c:'Cierto',a:'Sedes',t:'La sede 58 carga la mitad de las compras de alimentos sin importar lo que vende',x:'En la hoja 58 la fila de compras de alimentos es una copia de la 122 (=\'122\'!B10). Cada sede carga $742,7 M aunque la 58 vende el 41%. Con una asignación proporcional, la 58 pasa de perder $98,8 M a ganar $38,6 M y la 122 baja de $484,2 M a $346,8 M.',r:'Registrar las compras por centro de costo (sede) o asignarlas por consumo real. Mientras tanto, no tomar decisiones sobre la 58 con este resultado.',s:'58',cell:'B10'},
- {p:'Crítico',c:'Cierto',a:'Resultado',t:'Sin el arriendo, los restaurantes y la administración pierden dinero',x:'De enero a noviembre, ventas de $2.980,2 M contra gastos operativos de $3.131,1 M: pérdida de $150,9 M. El arriendo ($263,5 M) deja el resultado en +$112,6 M, un margen de 3,8%.',r:'Tratar el arriendo como ingreso aparte y fijar una meta de resultado propia para la operación de restaurantes.',s:'GENERAL',cell:'N45'},
+ {p:'Crítico',c:'Cierto',a:'Resultado',t:'Sin el ingreso por arriendo, los restaurantes y la administración pierden dinero',x:'De enero a noviembre, ventas de $2.980,2 M contra gastos operativos de $3.131,1 M: pérdida de $150,9 M. El arriendo es un ingreso que recibe ZOG ($263,5 M) y deja el resultado en +$112,6 M, un margen de 3,8%. Además, en el libro no hay ningún gasto de arriendo de los locales: el resultado de las sedes ni siquiera paga el costo de ocupar el espacio.',r:'Mostrar el ingreso por arriendo aparte y fijar una meta de resultado propia para la operación de restaurantes, que hoy no se sostiene sola.',s:'GENERAL',cell:'N45'},
  {p:'Crítico',c:'Cierto',a:'Obra y caja',t:'El restaurante pagó $1.603,9 M de la obra en 2026, catorce veces su resultado operativo',x:'Hoja OBRA, fila "Pagos restaurante": $1.603,9 M de enero a septiembre y $5.958,3 M desde 2023. Los gastos financieros subieron de $7,5 M en enero a $10,4 M en septiembre (+39%). Que la diferencia se esté cubriendo con deuda es probable, pero hay que confirmarlo con extractos.',r:'Hacer un flujo de caja a 13 semanas con la obra incluida y fijar un tope mensual de traslados del restaurante a la obra.',s:'OBRA',cell:'T115'},
  {p:'Alto',c:'Requiere validación',a:'Propinas',t:'Se registran $215,1 M de propinas como ingreso y solo $83,9 M como pagadas',x:'En GENERAL las propinas suman como ingreso de la empresa y salen solo en parte. La diferencia es de $131,2 M. La Ley 1935 de 2018 establece que la propina es de los trabajadores, no del establecimiento.',r:'Llevar las propinas a una cuenta por pagar a terceros, conciliar lo recaudado contra lo repartido y documentar el reparto.',s:'GENERAL',cell:'N9'},
  {p:'Alto',c:'Cierto',a:'Costos',t:'Los alimentos se llevan casi la mitad de cada venta',x:'Las compras de alimentos son el 49,8% de las ventas en 2026; con la base corregida, 2025 estaba en 50,3%. Es un problema de siempre, no de este año. En restaurantes de servicio a la mesa lo usual ronda el 30% a 35% (referencia general del sector, probable).',r:'Inventario físico mensual, costeo de recetas y comparar compras contra consumo. Hoy se registran compras, no costo de lo vendido.',s:'RESTAURANTE',cell:'N10'},
