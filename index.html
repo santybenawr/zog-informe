@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Informe ZOG 2026</title>
+<meta name="claude:search" content="Informe financiero interactivo de enero a noviembre de 2026 para un grupo de restaurantes con dos sedes y una obra en construcción. Se filtra por periodo y se recorren resultados por sede, gastos de administración, horas extra, ventas contra el año anterior, comparativo de cinco años, costos de la obra, hallazgos y el libro de Excel original con sus celdas marcadas. Diseño blanco y negro con acento rojo, al estilo de un informe de asesoría contable.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Oswald:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  work: informe de asesoría para el cliente, sobrio y exacto
+   IDEA   el informe impreso de 2R hecho página: portada negra con el Eje rojo, secciones numeradas por su hallazgo
+   PICTURE el puente del resultado (ventas a resultado operativo) y al lado lo que salió para la obra
+   COLOUR blanco, negro 2R #1A1A1A, rojo 2R #C8141B para lo crítico, rosa #E8A1A4 intermedio, gris #BDBDBD neutro
+   TYPE   Archivo Black para titulares y cifras, Oswald para rótulos, Arial para el cuerpo
+   LAYOUT banda negra con logo, hallazgo y cifras; barra de vistas y periodo; cada vista: título-hallazgo, gráfico grande, detalle */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#121212);--ink:light-dark(#1A1A1A,#F1F1F1);--mute:light-dark(#5A5A5A,#A8A8A8);--soft:light-dark(#8A8A8A,#7C7C7C);--line:light-dark(#E6E6E6,#2C2C2C);--panel:light-dark(#FAFAF8,#1A1A1A);--tint:light-dark(#FFF6F5,#2A1415);--red:light-dark(#C8141B,#EF3B41);--pink:light-dark(#E8A1A4,#8E4447);--gray:light-dark(#BDBDBD,#555555);--blk:light-dark(#1A1A1A,#E8E8E8)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Archivo Black",Arial Black,Arial,sans-serif;font-weight:400;letter-spacing:-.02em}
+.lab,nav button,.chip,th,.tag,select,.btn{font-family:Oswald,"Arial Narrow",Arial,sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.cover{background:#1A1A1A;color:#fff}
+.cover .wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.brand{display:flex;align-items:center;gap:18px;justify-content:space-between;flex-wrap:wrap}
+.logo{display:flex;align-items:stretch;gap:12px;color:#fff}
+.logo i{width:6px;background:#C8141B;display:block}
+.logo b{font:400 44px/1 "Archivo Black",Arial Black,sans-serif;letter-spacing:-.06em}
+.logo b span{color:#C8141B}
+.logo small{display:block;font:600 13px/1.2 Oswald,sans-serif;letter-spacing:.12em;margin-top:4px}
+.logo small+small{font-weight:300;color:#BBB;letter-spacing:.3em;margin:0}
+.who{font:300 16px/1.3 Oswald,sans-serif;color:#CFCFCF;text-align:right}
+.who strong{display:block;color:#fff;font-weight:600;font-size:20px}
+.cover h1{font-size:clamp(28px,3.8vw,46px);line-height:1.05;margin:0;max-width:30ch;text-wrap:balance}
+.cover p.lead{margin:0;color:#D6D6D6;max-width:70ch;font-size:17px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid #3A3A3A}
+.kpi{padding:16px 16px 4px 0;border-right:1px solid #3A3A3A;margin-right:16px}
+.kpi:last-child{border-right:0}
+.kpi .lab{font-size:14px;color:#BDBDBD;letter-spacing:.02em}
+.kpi .num{font-size:clamp(24px,2.6vw,32px);line-height:1.1;margin:4px 0;white-space:nowrap}
+.kpi .d{font-size:14px;color:#CFCFCF}
+.kpi .d b{color:#FF6A6F;font-weight:400}
+.kpi .d b.up{color:#9FE0A6}
+.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+@media(max-width:899px){.bar{position:static}}
+.bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;padding:8px max(5vw,16px)}
+nav{display:flex;gap:2px;overflow-x:auto;flex:1 1 560px;scrollbar-width:thin}
+nav button{flex:none;border:0;background:none;color:var(--mute);font-size:16px;padding:12px 10px;min-height:44px;cursor:pointer;border-bottom:3px solid transparent}
+nav button:hover{color:var(--ink)}
+nav button[aria-current=true]{color:var(--ink);border-bottom-color:var(--red);font-weight:600}
+nav button:focus-visible,.chip:focus-visible,select:focus-visible,.btn:focus-visible,input:focus-visible,td.c:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.per{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.per .lab{color:var(--mute);font-size:15px}
+select,input[type=search]{font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:4px}
+input[type=search]{font-family:Arial,sans-serif;width:min(300px,100%)}
+.view{display:none}
+.view.on{display:block}
+.sec-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px;align-items:start;margin-bottom:22px}
+.sec-h .n{font:400 clamp(44px,6vw,72px)/.9 "Archivo Black",sans-serif;color:var(--red)}
+.sec-h h2{font-size:clamp(26px,3.2vw,38px);line-height:1.08;margin:4px 0 6px;text-wrap:balance;max-width:30ch}
+.sec-h p{margin:0;color:var(--mute);max-width:75ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.grid2.eq{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:820px){.grid2,.grid2.eq{grid-template-columns:minmax(0,1fr)}}
+.pan{border:1px solid var(--line);background:var(--panel);padding:18px;border-radius:6px}
+.pan h3{font-size:19px;margin:0 0 4px;line-height:1.2}
+.pan .sub{color:var(--mute);font-size:14px;margin:0 0 12px}
+.fig{position:relative;min-height:320px}
+.fig.s{min-height:240px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+svg text{font:13px Oswald,Arial,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;line-height:1.4;padding:8px 10px;border-radius:4px;white-space:nowrap;z-index:5;display:none}
+.tip b{font-family:Oswald,sans-serif;font-weight:600}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute);margin-top:8px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.leg i.ln{height:3px;vertical-align:3px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:8px 14px;min-height:40px;font-size:15px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.wf{display:grid;gap:6px}
+.wf .r{display:grid;grid-template-columns:minmax(9em,13em) minmax(0,1fr) 7.5em;gap:10px;align-items:center;font-size:15px}
+.wf .t{position:relative;height:26px}
+.wf .t span{position:absolute;top:0;bottom:0;border-radius:2px}
+.wf .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wf .r.tot{font-weight:700;border-top:1px solid var(--line);padding-top:6px}
+.wf .zero{position:absolute;top:-4px;bottom:-4px;width:1px;background:var(--soft)}
+@media(max-width:520px){.wf .r{grid-template-columns:minmax(0,1fr) 6.5em}.wf .t{grid-column:1/-1;grid-row:2}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:6px;padding:16px 18px;background:var(--bg);display:flex;flex-direction:column;gap:8px}
+.card h3{font-size:18px;line-height:1.25;margin:0}
+.card p{margin:0;font-size:15px}
+.card .rec{color:var(--mute)}
+.card .rec b{color:var(--ink)}
+.tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:13px;padding:2px 8px;border-radius:3px;border:1px solid var(--line);color:var(--mute)}
+.tag.crit{background:var(--red);border-color:var(--red);color:#fff}
+.tag.alto{background:var(--tint);border-color:var(--pink);color:var(--red)}
+.btn{align-self:flex-start;border:1px solid var(--ink);background:none;color:var(--ink);padding:8px 14px;min-height:40px;border-radius:4px;cursor:pointer;font-size:15px}
+.btn:hover{background:var(--ink);color:var(--bg)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute);background:var(--panel)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.neg{color:var(--red)}
+.hm{min-width:46px;text-align:center;font-size:12px;font-variant-numeric:tabular-nums}
+.note{font-size:14px;color:var(--mute);border-left:3px solid var(--red);padding:4px 0 4px 12px;margin:14px 0 0;max-width:90ch}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-bottom:22px}
+.big{font:400 clamp(26px,3vw,36px)/1.1 "Archivo Black",sans-serif;white-space:nowrap}
+.mini .lab{font-size:14px;color:var(--mute)}
+.hrows{display:grid;gap:7px}
+.hrows .r{display:grid;grid-template-columns:minmax(8em,15em) minmax(0,1fr) 6.5em;gap:10px;align-items:center;font-size:14px}
+.hrows .t{height:18px;background:var(--line);border-radius:2px;overflow:hidden}
+.hrows .t span{display:block;height:100%;background:var(--blk)}
+.hrows .r.hl .t span{background:var(--red)}
+.hrows .v{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stk{display:flex;height:34px;border-radius:3px;overflow:hidden;margin:6px 0}
+.stk span{display:block;height:100%}
+ol.plan{margin:0;padding-left:1.3em;display:grid;gap:10px;max-width:90ch}
+ol.plan li::marker{font-family:"Archivo Black",sans-serif;color:var(--red)}
+.xl-tabs{display:flex;gap:2px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.xl-tabs button{flex:none;font:400 15px Oswald,sans-serif;border:1px solid var(--line);border-bottom:0;background:var(--panel);color:var(--mute);padding:10px 14px;min-height:44px;cursor:pointer;border-radius:4px 4px 0 0}
+.xl-tabs button[aria-current=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 3px 0 var(--red)}
+.fbar{display:grid;grid-template-columns:5.5em minmax(0,1fr);border:1px solid var(--line);border-top:0;font-size:14px;align-items:stretch}
+.fbar b{font-family:Oswald,sans-serif;font-weight:600;padding:8px 10px;border-right:1px solid var(--line);background:var(--panel)}
+.fbar code{padding:8px 10px;overflow-wrap:anywhere;font:13px/1.5 Consolas,Menlo,monospace}
+.fbar .fn{grid-column:1/-1;padding:8px 10px;border-top:1px solid var(--line);background:var(--tint);color:var(--ink);display:none}
+.xl{max-height:min(70vh,720px);overflow:auto;border:1px solid var(--line);border-top:0}
+.xl table{font-size:13px;width:max-content}
+.xl th{position:sticky;top:0;z-index:2;text-align:center;font-weight:400;min-width:40px;border-right:1px solid var(--line)}
+.xl td{border-right:1px solid var(--line);white-space:nowrap;max-width:260px;overflow:hidden;text-overflow:ellipsis;padding:5px 8px}
+.xl td.rn{background:var(--panel);color:var(--soft);text-align:right;font-size:12px}
+.xl td.c{cursor:pointer}
+.xl td.nm{text-align:right;font-variant-numeric:tabular-nums}
+.xl td.f{color:light-dark(#1F4E79,#8EC1F0)}
+.xl td.flag{background:var(--tint);box-shadow:inset 0 0 0 2px var(--red)}
+.xl td.sel{outline:2px solid var(--ink);outline-offset:-2px}
+.xl td.hit{background:light-dark(#FFF2B3,#4A4210)}
+.xlinfo{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin:0 0 12px;font-size:14px;color:var(--mute)}
+.sw{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:6px;border-radius:2px}
+footer{background:#1A1A1A;color:#CFCFCF;font-size:14px}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+footer strong{color:#fff;font:600 16px Oswald,sans-serif;display:block;margin-bottom:4px}
+.load{padding:40px max(5vw,16px);color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px}.kpi{border-right:0;border-bottom:1px solid #3A3A3A;margin-right:0}.who{text-align:left}}
+@media(prefers-reduced-motion:no-preference){.wf .t span,.hrows .t span{transition:left .35s,width .35s}}
+</style>
+</head>
+<body>
+<header class="cover band">
+ <div class="wrap">
+  <div class="brand">
+   <div class="logo" aria-label="2R Asesorías Integrales"><i></i><div><b>2<span>R</span></b><small>ASESORÍAS</small><small>INTEGRALES</small></div></div>
+   <div class="who"><strong>ZOG SAS</strong>Informe de gestión · <span id="perTxt">enero a noviembre de 2026</span></div>
+  </div>
+  <h1 id="headline">Los restaurantes solo cierran en positivo gracias al arriendo, y la obra se llevó buena parte de su caja</h1>
+  <p class="lead" id="lead">Cifras recalculadas por 2R a partir del libro INFORME ZOG 2026. Separamos la operación de los restaurantes, la administración y la obra, que en el Excel aparecen mezcladas.</p>
+  <div class="kpis" id="kpis"></div>
+ </div>
+</header>
+
+<div class="bar">
+ <div class="wrap">
+  <nav id="nav" aria-label="Secciones del informe"></nav>
+  <div class="per"><span class="lab">Periodo</span>
+   <select id="m0" aria-label="Mes inicial"></select><span class="lab">a</span><select id="m1" aria-label="Mes final"></select>
+  </div>
+ </div>
+</div>
+
+<main>
+<div class="load band" id="loading">Cargando datos del informe…</div>
+
+<section class="view band" id="v-resumen"><div class="wrap">
+ <div class="sec-h"><div class="n">1</div><div><h2 id="rs-h">Resumen del periodo</h2><p>Puente desde las ventas hasta el resultado operativo, con la información consolidada de la hoja GENERAL. Excluimos el impuesto al consumo (entra y sale igual), las propinas (son de los trabajadores) y la obra (es inversión, no gasto del mes).</p></div></div>
+ <div class="grid2">
+  <div class="pan"><h3>Del peso vendido al resultado</h3><p class="sub">Millones de pesos, acumulado del periodo</p><div class="wf" id="wf"></div></div>
+  <div class="pan"><h3>Lo que dejó la operación frente a lo que pagó para la obra</h3><p class="sub">Millones de pesos. Los pagos a la obra salen de la hoja OBRA, fila "Pagos restaurante" (sin dato de noviembre)</p><div class="fig s" id="c-vs"></div><p class="note" id="vs-note"></p></div>
+ </div>
+ <div class="pan" style="margin-top:28px"><h3>Resultado operativo mes a mes</h3><p class="sub">Restaurantes + administración + arriendo, sin obra. Pase el cursor o toque una barra para ver el detalle</p><div class="fig" id="c-res"></div><div class="leg"><span><i style="background:var(--blk)"></i>Resultado positivo</span><span><i style="background:var(--red)"></i>Resultado negativo</span><span><i class="ln" style="background:var(--soft)"></i>Ventas (escala derecha)</span></div></div>
+</div></section>
+
+<section class="view band" id="v-sedes"><div class="wrap">
+ <div class="sec-h"><div class="n">2</div><div><h2 id="sd-h">Sedes</h2><p>En el Excel la sede 58 copia las compras de alimentos de la 122, así que cada sede carga la mitad aunque la 58 vende bastante menos. Cambie la asignación para ver el efecto.</p></div></div>
+ <div class="chips" role="group" aria-label="Asignación de compras de alimentos"><button class="chip" data-al="x" aria-pressed="true">Alimentos como en el Excel (50/50)</button><button class="chip" data-al="p" aria-pressed="false">Alimentos en proporción a las ventas</button></div>
+ <div class="duo" id="sd-duo"></div>
+ <div class="grid2">
+  <div class="pan"><h3>Resultado por sede, mes a mes</h3><p class="sub">Millones de pesos, antes de gastos de administración</p><div class="fig" id="c-sd"></div><div class="leg"><span><i style="background:var(--blk)"></i>Calle 122</span><span><i style="background:var(--red)"></i>Calle 58</span></div></div>
+  <div class="pan"><h3>A dónde se va cada $100 vendidos</h3><p class="sub">Estructura de costos de cada sede sobre sus ventas</p><div id="sd-stk"></div></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-admin"><div class="wrap">
+ <div class="sec-h"><div class="n">3</div><div><h2 id="ad-h">Administración</h2><p>Gastos centrales que no pertenecen a ninguna sede: personal administrativo, IVA no descontable, impuestos, honorarios y gastos financieros.</p></div></div>
+ <div class="grid2">
+  <div class="pan"><h3>Gasto de administración por concepto</h3><p class="sub">Millones de pesos en el periodo</p><div class="hrows" id="ad-rows"></div></div>
+  <div class="pan"><h3>Gastos financieros en aumento</h3><p class="sub">Millones de pesos por mes</p><div class="fig s" id="c-fin"></div><p class="note" id="fin-note"></p></div>
+ </div>
+ <div class="pan" style="margin-top:28px"><h3>Gasto de administración mes a mes</h3><p class="sub">El rojo marca el concepto mayor de cada mes: pase el cursor para ver el detalle</p><div class="fig" id="c-ad"></div><div class="leg"><span><i style="background:var(--blk)"></i>Personal</span><span><i style="background:var(--red)"></i>Prorrateo IVA</span><span><i style="background:var(--pink)"></i>Financieros</span><span><i style="background:var(--gray)"></i>Resto</span></div></div>
+</div></section>
+
+<section class="view band" id="v-horas-extra"><div class="wrap">
+ <div class="sec-h"><div class="n">4</div><div><h2 id="he-h">Horas extra</h2><p>Hoja HORAS EXTRA (detalle por trabajador) frente a lo que registra el estado de resultados de RESTAURANTE.</p></div></div>
+ <div class="duo" id="he-duo"></div>
+ <div class="pan"><h3>Horas extra por mes: libro contable frente al detalle por persona</h3><p class="sub">Millones de pesos. La diferencia es lo que el detalle no explica</p><div class="fig s" id="c-he"></div><div class="leg"><span><i style="background:var(--blk)"></i>Registrado en RESTAURANTE</span><span><i style="background:var(--pink)"></i>Detalle HORAS EXTRA</span></div></div>
+ <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:28px 0 12px"><input type="search" id="he-q" placeholder="Buscar trabajador" aria-label="Buscar trabajador"><span class="lab" style="color:var(--mute)">Ordenado por total del periodo. Intensidad de color = valor del mes</span></div>
+ <div class="tbl"><table id="he-t"></table></div>
+</div></section>
+
+<section class="view band" id="v-ventas"><div class="wrap">
+ <div class="sec-h"><div class="n">5</div><div><h2 id="vt-h">Ventas</h2><p>Hoja VENTAS: cuatro puntos de venta, 2026 frente a los mismos meses de 2025. Seleccione los puntos que quiere sumar.</p></div></div>
+ <div class="chips" id="vt-chips" role="group" aria-label="Puntos de venta"></div>
+ <div class="grid2">
+  <div class="pan"><h3 id="vt-ct">Ventas mensuales</h3><p class="sub">Millones de pesos</p><div class="fig" id="c-vt"></div><div class="leg"><span><i style="background:var(--gray)"></i>2025</span><span><i style="background:var(--red)"></i>2026</span></div></div>
+  <div class="pan"><h3>Variación por punto de venta</h3><p class="sub">Periodo seleccionado, 2026 frente a 2025</p><div class="tbl"><table id="vt-t"></table></div><p class="note" id="vt-note"></p></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-comparativo"><div class="wrap">
+ <div class="sec-h"><div class="n">6</div><div><h2 id="cp-h">Comparativo 2022 a 2026</h2><p>Hoja COMPARATIVO: ingresos y los tres costos que más pesan, para los mismos meses de cada año.</p></div></div>
+ <div class="chips" role="group" aria-label="Base de ingresos 2025"><button class="chip" data-cb="x" aria-pressed="false">2025 como está en el Excel</button><button class="chip" data-cb="c" aria-pressed="true">2025 corregido con la hoja VENTAS</button></div>
+ <div class="grid2">
+  <div class="pan"><h3>Margen después de alimentos, personal y servicios</h3><p class="sub">Millones de pesos y porcentaje sobre ingresos</p><div class="fig" id="c-cp"></div></div>
+  <div class="pan"><h3>Peso de cada costo sobre los ingresos</h3><p class="sub">Porcentaje</p><div class="tbl"><table id="cp-t"></table></div><p class="note">En el Excel, 2025 toma la fila INGRESOS de otro libro (incluye impuesto al consumo y otros ingresos) y 2026 toma solo las ventas del restaurante. Por eso la hoja muestra una caída que no es real. Con la base corregida, 2025 y 2026 se comparan igual.</p></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-obra"><div class="wrap">
+ <div class="sec-h"><div class="n">7</div><div><h2>La obra ya suma $10.228 millones en costos y la financia sobre todo el restaurante</h2><p>Hoja OBRA: costos registrados desde 2018 y fuentes con que se han pagado. Esta sección no depende del filtro de periodo.</p></div></div>
+ <div class="duo" id="ob-duo"></div>
+ <div class="grid2">
+  <div class="pan"><h3>Costo de la obra por año</h3><p class="sub">Millones de pesos. 2026 llega hasta octubre</p><div class="fig" id="c-ob"></div><div class="leg"><span><i style="background:var(--blk)"></i>Proveedores</span><span><i style="background:var(--red)"></i>Sueldos y arquitectura</span><span><i style="background:var(--pink)"></i>Caja menor, efectivo y gerencia de ventas</span></div></div>
+  <div class="pan"><h3>¿Con qué se ha pagado?</h3><p class="sub">Fuentes acumuladas frente a costos registrados</p><div id="ob-src"></div><p class="note" id="ob-note"></p></div>
+ </div>
+ <div class="grid2" style="margin-top:28px">
+  <div class="pan"><h3>2026 mes a mes</h3><p class="sub">Millones de pesos: costo de la obra y pagos hechos desde el restaurante</p><div class="fig s" id="c-ob26"></div><div class="leg"><span><i style="background:var(--blk)"></i>Costo de obra</span><span><i style="background:var(--red)"></i>Pagado por el restaurante</span></div></div>
+  <div class="pan"><h3>Proveedores principales</h3><div class="chips" role="group" aria-label="Periodo de proveedores"><button class="chip" data-pv="h" aria-pressed="true">Histórico</button><button class="chip" data-pv="a" aria-pressed="false">Solo 2026</button></div><input type="search" id="pv-q" placeholder="Buscar entre los 78 proveedores" aria-label="Buscar proveedor" style="margin-bottom:12px;width:100%"><div class="hrows" id="pv-rows"></div></div>
+ </div>
+</div></section>
+
+<section class="view band" id="v-hallazgos"><div class="wrap">
+ <div class="sec-h"><div class="n">8</div><div><h2>Hallazgos y plan de acción</h2><p>Cada hallazgo lleva su grado de certeza: <b>cierto</b> si sale de una cifra o fórmula del libro, <b>probable</b> si es una inferencia fuerte, <b>requiere validación</b> si necesitamos soporte de la empresa. El botón lleva a la celda en el Excel.</p></div></div>
+ <div class="chips" id="hz-chips" role="group" aria-label="Filtrar por prioridad"></div>
+ <div class="cards" id="hz"></div>
+ <div class="pan" style="margin-top:32px"><h3 style="margin-bottom:12px">Plan priorizado</h3><ol class="plan" id="plan"></ol></div>
+</div></section>
+
+<section class="view band" id="v-excel"><div class="wrap">
+ <div class="sec-h"><div class="n">9</div><div><h2>El Excel original, hoja por hoja</h2><p>Valores tal como los calcula el libro. Toque una celda para ver su fórmula. Las celdas con borde rojo tienen una observación de 2R.</p></div></div>
+ <div class="xlinfo"><input type="search" id="xl-q" placeholder="Buscar en la hoja" aria-label="Buscar en la hoja"><span><i class="sw" style="background:var(--tint);box-shadow:inset 0 0 0 2px var(--red)"></i>Observación 2R</span><span><i class="sw" style="background:light-dark(#1F4E79,#8EC1F0)"></i>Celda con fórmula</span><span id="xl-cnt"></span></div>
+ <div class="xl-tabs" id="xl-tabs" role="tablist" aria-label="Hojas del libro"></div>
+ <div class="fbar"><b id="xl-a">A1</b><code id="xl-f">Seleccione una celda</code><div class="fn" id="xl-n"></div></div>
+ <div class="xl" id="xl"></div>
+</div></section>
+</main>
+
+<footer class="band"><div class="wrap">
+ <div><div class="logo"><i></i><div><b>2<span>R</span></b><small>ASESORÍAS</small><small>INTEGRALES</small></div></div><p style="margin:14px 0 0">Decisiones más claras, negocios más sólidos.</p></div>
+ <div><strong>Fuente</strong>Libro INFORME_ZOG_2026.xlsx, hojas RESTAURANTE, GENERAL, 122, 58, ADMIN, HORAS EXTRA, VENTAS, COMPARATIVO y OBRA. Cifras en pesos colombianos; diciembre sin datos.</div>
+ <div><strong>Contacto</strong>Calle 94A # 13-34, Oficina 302 · Bogotá<br>(300) 412 0928 · (310) 573 0567<br>2r.asesorias@gmail.com</div>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const MES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov'];
+const MESL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre'];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=(d=0)=>new Intl.NumberFormat('es-CO',{maximumFractionDigits:d,minimumFractionDigits:d});
+const M=(v,d=1)=>(v<0?'−':'')+'$'+nf(Math.abs(v)>=1e10?0:d).format(Math.abs(v)/1e6)+' M';
+const P=(v,d=1)=>nf(d).format(v*100)+'%';
+const S=a=>a.reduce((x,y)=>x+y,0);
+let D, st={m0:0,m1:10,al:'x',cb:'c',pv:'h',units:null,view:'resumen'};
+const rng=a=>a.slice(st.m0,st.m1+1);
+const sr=a=>S(rng(a));
+
+/* ---------- gráficos SVG ---------- */
+const charts={};
+const ro=new ResizeObserver(es=>es.forEach(e=>charts[e.target.id]&&drawChart(e.target.id)));
+function setChart(id,cfg){const el=document.getElementById(id);charts[id]=cfg;if(!el._obs){ro.observe(el);el._obs=1}drawChart(id)}
+function ticks(lo,hi,n=4){const r=(hi-lo)||1,raw=r/n,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=raw);const a=[],e=Math.ceil(hi/st-1e-9)*st;for(let v=Math.floor(lo/st+1e-9)*st;v<=e+st*1e-9;v+=st)a.push(Math.round(v*1e6)/1e6);return a}
+function drawChart(id){
+ const el=document.getElementById(id),c=charts[id];if(!el||!c||!el.clientWidth)return;
+ const W=el.clientWidth,H=el.clientHeight,narrow=W<520;
+ const ml=narrow?40:52,mr=c.right?(narrow?40:52):12,mt=c.labelBars?28:14,mb=28,iw=W-ml-mr,ih=H-mt-mb,n=c.labels.length;
+ const bars=c.bars||[],stack=c.stack;
+ let vals=[0];
+ if(stack){c.labels.forEach((_,i)=>{let p=0,q=0;bars.forEach(b=>{const v=b.vals[i];v>=0?p+=v:q+=v});vals.push(p,q)})}else bars.forEach(b=>vals.push(...b.vals));
+ (c.lines||[]).filter(l=>!l.right).forEach(l=>vals.push(...l.vals));
+ let tk=ticks(Math.min(...vals),Math.max(...vals));const lo=tk[0],hi=tk[tk.length-1];
+ const y=v=>mt+ih-(v-lo)/(hi-lo)*ih;
+ const rl=(c.lines||[]).filter(l=>l.right);let yr=null,tkr=[];
+ if(rl.length){const rv=rl.flatMap(l=>l.vals);tkr=ticks(0,Math.max(...rv));const rh=tkr[tkr.length-1];yr=v=>mt+ih-v/rh*ih}
+ const step=iw/n,bw=Math.min(stack?step*.62:step*.78/Math.max(1,bars.length),46),fmt=c.ax||(v=>nf(0).format(v/1e6));
+ let s=`<g>`;
+ tk.forEach(t=>{s+=`<line x1="${ml}" x2="${W-mr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" ${t===0?'stroke="var(--soft)"':''}/><text x="${ml-6}" y="${y(t)+4}" text-anchor="end">${fmt(t)}</text>`});
+ if(yr)tkr.forEach(t=>s+=`<text x="${W-mr+6}" y="${yr(t)+4}">${fmt(t)}</text>`);
+ s+=`<line x1="${ml}" x2="${W-mr}" y1="${y(0)}" y2="${y(0)}" stroke="var(--soft)"/>`;
+ c.labels.forEach((L,i)=>{const cx=ml+step*i+step/2;
+  if(stack){let p=0,q=0;bars.forEach(b=>{const v=b.vals[i];if(!v)return;const a=v>=0?p:q,e=a+v;v>=0?p=e:q=e;s+=`<rect x="${cx-bw/2}" width="${bw}" y="${Math.min(y(a),y(e))}" height="${Math.max(1,Math.abs(y(a)-y(e)))}" fill="${typeof b.color==='function'?b.color(v,i):b.color}"/>`})}
+  else bars.forEach((b,j)=>{const v=b.vals[i],x=cx-bw*bars.length/2+bw*j;s+=`<rect x="${x+1}" width="${Math.max(1,bw-2)}" y="${Math.min(y(0),y(v))}" height="${Math.max(v?1:0,Math.abs(y(v)-y(0)))}" fill="${typeof b.color==='function'?b.color(v,i):b.color}" rx="1"/>`});
+  if(!narrow||i%2===0||n<8)s+=`<text x="${cx}" y="${H-8}" text-anchor="middle">${esc(L)}</text>`});
+ (c.lines||[]).forEach(l=>{const f=l.right?yr:y;const pts=l.vals.map((v,i)=>[ml+step*i+step/2,f(v)]);s+=`<polyline fill="none" stroke="${l.color}" stroke-width="${l.w||2.5}" ${l.dash?'stroke-dasharray="5 4"':''} points="${pts.map(p=>p.join(',')).join(' ')}"/>`+pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="${l.color}"/>`).join('')});
+ if(c.labelBars)c.labels.forEach((L,i)=>{const cx=ml+step*i+step/2,v=c.labelBars[i];s+=`<text x="${cx}" y="${(v>=0?y(v)-6:y(v)+15)}" text-anchor="middle" style="fill:var(--ink)">${esc(c.labelFmt(v,i))}</text>`});
+ s+=`<rect id="${id}-hl" x="0" y="${mt}" width="${step}" height="${ih}" fill="var(--ink)" opacity="0" pointer-events="none"/><rect x="${ml}" y="${mt}" width="${iw}" height="${ih}" fill="transparent" class="hit"/></g>`;
+ el.innerHTML=`<svg role="img" aria-label="${esc(c.title||'Gráfico')}">${s}</svg><div class="tip"></div>`;
+ const svg=el.querySelector('svg'),tip=el.querySelector('.tip'),hl=svg.querySelector(`[id="${id}-hl"]`);
+ const mv=e=>{const r=svg.getBoundingClientRect(),x=e.clientX-r.left,i=Math.floor((x-ml)/step);if(i<0||i>=n){tip.style.display='none';hl.setAttribute('opacity',0);return}
+  hl.setAttribute('x',ml+step*i);hl.setAttribute('opacity',.05);
+  const rows=[...bars,...(c.lines||[])].map(b=>`<div>${esc(b.name)}: <b>${M(b.vals[i])}</b></div>`).join('')+(c.extra?c.extra(i):'');
+  tip.innerHTML=`<b>${esc(c.tipL?c.tipL[i]:c.labels[i])}</b>${rows}`;tip.style.display='block';
+  const tw=tip.offsetWidth;let left=ml+step*i+step/2+12;if(left+tw>W)left=ml+step*i+step/2-tw-12;tip.style.left=Math.max(0,left)+'px';tip.style.top=mt+'px'};
+ svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',()=>{tip.style.display='none';hl.setAttribute('opacity',0)});
+}
+
+/* ---------- agrupaciones ---------- */
+const PER=['MANO DE OBRA','TURNO PERSONAL EXTERNO','AFILIACIONES AXA'],SERV=['ACUEDUCTO Y ALCAN.','ENERGIA ELECTRICA','TELEFONO','GAS'],IMP=['ICA','PRORRATEO IVA','CAMARA COMERCIO','TRAMITES Y LICENCIAS'],EXC=['GASTOS OBRA','IMPOCONSUMO','PROPINAS'];
+const grp=k=>k==='COMPRAS ALIMENTOS'?'Alimentos':PER.includes(k)?'Personal':SERV.includes(k)?'Servicios públicos':IMP.includes(k)?'Impuestos e IVA no descontable':k==='GASTOS FINANCIEROS'?'Gastos financieros':'Otros gastos operativos';
+const nice=k=>({'ACUEDUCTO Y ALCAN.':'Acueducto y alcantarillado','ICA':'ICA','PRORRATEO IVA':'Prorrateo IVA','LICENCIA SIIGO':'Licencia Siigo','AFILIACIONES AXA':'Afiliaciones AXA'}[k]||k.charAt(0)+k.slice(1).toLowerCase());
+const col=k=>k==='Alimentos'?'var(--red)':k==='Personal'?'var(--blk)':k==='Servicios públicos'?'var(--pink)':'var(--gray)';
+function sumBlk(blk,f){const o={};for(const k in blk){if(f&&!f(k))continue;const g=grp(k);o[g]=(o[g]||0)+sr(blk[k])}return o}
+
+/* ---------- vistas ---------- */
+const VIEWS=[['resumen','Resumen'],['sedes','Sedes'],['admin','Administración'],['horas-extra','Horas extra'],['ventas','Ventas'],['comparativo','Comparativo'],['obra','Obra'],['hallazgos','Hallazgos'],['excel','Excel original']];
+$('#nav').innerHTML=VIEWS.map(([k,l])=>`<button data-v="${k}">${l}</button>`).join('');
+function show(v){if(!VIEWS.some(x=>x[0]===v))v='resumen';st.view=v;$$('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v));render()}
+$('#nav').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(location.hash!=='#'+b.dataset.v)location.hash=b.dataset.v;else show(b.dataset.v)});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+const opt=MES.map((m,i)=>`<option value="${i}">${MESL[i][0].toUpperCase()+MESL[i].slice(1)}</option>`).join('');
+$('#m0').innerHTML=opt;$('#m1').innerHTML=opt;
+const savedP=(()=>{try{return JSON.parse(localStorage.getItem('zog-per')||'null')}catch(e){return null}})();
+if(savedP&&savedP[0]<=savedP[1]&&savedP[1]<=10){st.m0=savedP[0];st.m1=savedP[1]}
+$('#m0').value=st.m0;$('#m1').value=st.m1;
+['m0','m1'].forEach(id=>$('#'+id).addEventListener('change',()=>{let a=+$('#m0').value,b=+$('#m1').value;if(a>b){if(id==='m0')b=a;else a=b}st.m0=a;st.m1=b;$('#m0').value=a;$('#m1').value=b;try{localStorage.setItem('zog-per',JSON.stringify([a,b]))}catch(e){}render()}));
+const perTxt=()=>st.m0===st.m1?MESL[st.m0]+' de 2026':`${MESL[st.m0]} a ${MESL[st.m1]} de 2026`;
+const chipGrp=(sel,key)=>$$(sel).forEach(b=>b.addEventListener('click',()=>{st[key]=b.dataset[key];$$(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));render()}));
+chipGrp('[data-al]','al');chipGrp('[data-cb]','cb');chipGrp('[data-pv]','pv');
+
+/* ---------- cálculo central ---------- */
+function core(){
+ const G=D.general,gb=G.blk;
+ const ventas=sr(G.ventas),arr=sr(G.arriendo);
+ const cats=sumBlk(gb,k=>!EXC.includes(k));
+ const gop=S(Object.values(cats));
+ const rest=ventas-gop,res=rest+arr;
+ const m=MES.map((_,i)=>G.ventas[i]+G.arriendo[i]-G.gastos_op[i]);
+ const v25=S(Object.values(D.ventas_u).map(u=>sr(u.y25)));
+ const ob=D.obra.pag_rest.slice(6),pag=S(ob.slice(st.m0,Math.min(st.m1,9)+1));
+ return {ventas,arr,cats,gop,rest,res,m,v25,pag,prIn:sr(G.prop_in),prOut:sr(G.prop_out)};
+}
+
+function renderKpis(c){
+ const vv=c.ventas/c.v25-1;
+ const k=[['Ventas de los restaurantes',M(c.ventas,0),`<b class="${vv>=0?'up':''}">${vv>=0?'+':''}${P(vv)}</b> frente a 2025`],
+  ['Resultado operativo',M(c.res,1),`${P(c.res/c.ventas)} de las ventas · sin arriendo: <b>${M(c.rest,1)}</b>`],
+  ['Costo de alimentos',P(c.cats['Alimentos']/c.ventas),'de cada peso vendido'],
+  ['Costo de personal',P(c.cats['Personal']/c.ventas),`${M(c.cats['Personal'],0)} con horas extra y turnos`],
+  ['Pagado a la obra por el restaurante',M(c.pag,0),st.m1>9?'enero a octubre: noviembre sin dato':'en el periodo']];
+ $('#kpis').innerHTML=k.map(x=>`<div class="kpi"><div class="lab">${x[0]}</div><div class="num">${x[1]}</div><div class="d">${x[2]}</div></div>`).join('');
+ $('#perTxt').textContent=perTxt();
+ $('#headline').textContent=c.rest<0&&c.res>0?'Los restaurantes solo cierran en positivo gracias al arriendo, y la obra se llevó buena parte de su caja':c.res<0?'La operación cerró el periodo en pérdida, y además el restaurante siguió pagando la obra':'La operación dejó resultado positivo, pero la obra se llevó más caja de la que se generó';
+}
+
+function renderResumen(c){
+ $('#rs-h').textContent=`Por cada $100 vendidos quedaron $${nf(1).format(c.res/c.ventas*100)} de resultado operativo, y $${nf(1).format(c.arr/c.ventas*100)} vinieron del arriendo`;
+ const order=['Alimentos','Personal','Servicios públicos','Impuestos e IVA no descontable','Gastos financieros','Otros gastos operativos'];
+ const steps=[{l:'Ventas restaurantes',v:c.ventas,t:1}].concat(order.map(o=>({l:o,v:-(c.cats[o]||0)}))).concat([{l:'Resultado restaurantes',v:c.rest,t:1},{l:'Ingreso por arriendo',v:c.arr},{l:'Resultado operativo',v:c.res,t:1}]);
+ let run=0;const pts=[];steps.forEach(s=>{if(s.t){pts.push([0,s.v]);run=s.v}else{pts.push([run,run+s.v]);run+=s.v}});
+ const lo=Math.min(0,...pts.flat()),hi=Math.max(...pts.flat()),X=v=>(v-lo)/(hi-lo)*100;
+ $('#wf').innerHTML=steps.map((s,i)=>{const[a,b]=pts[i],l=X(Math.min(a,b)),w=Math.max(.4,Math.abs(X(b)-X(a)));const color=s.t?(s.v<0?'var(--red)':'var(--blk)'):s.v<0?(s.l==='Alimentos'?'var(--red)':'var(--pink)'):'var(--gray)';
+  return `<div class="r ${s.t?'tot':''}"><div>${esc(s.l)}</div><div class="t"><i class="zero" style="left:${X(0)}%"></i><span style="left:${l}%;width:${w}%;background:${color}"></span></div><div class="v ${s.v<0?'neg':''}">${s.t?M(s.v,1):(s.v<0?'−':'+')+M(Math.abs(s.v),1)}</div></div>`}).join('');
+ setChart('c-vs',{title:'Resultado frente a pagos a la obra',labels:['Resultado operativo','Pagado a la obra'],bars:[{name:'Valor',vals:[c.res,c.pag],color:(v,i)=>i?'var(--red)':'var(--blk)'}],labelBars:[c.res,c.pag],labelFmt:v=>M(v,0)});
+ const gap=c.pag-c.res;
+ $('#vs-note').textContent=gap>0?`El restaurante pagó para la obra ${M(gap,0)} más de lo que generó la operación. Esa diferencia tuvo que salir de saldos de caja, préstamos u otros ingresos.`:`La operación cubrió los pagos a la obra con ${M(-gap,0)} de margen.`;
+ const L=rng(MES.map((m,i)=>m)),G=D.general;
+ setChart('c-res',{title:'Resultado operativo mensual',labels:L,tipL:rng(MESL),bars:[{name:'Resultado operativo',vals:rng(c.m),color:v=>v<0?'var(--red)':'var(--blk)'}],lines:[{name:'Ventas',vals:rng(G.ventas),color:'var(--soft)',right:1,w:2}],right:1,
+  extra:i=>{const j=i+st.m0;return `<div>Arriendo: <b>${M(G.arriendo[j])}</b></div><div>Gastos operativos: <b>${M(G.gastos_op[j])}</b></div>`}});
+}
+
+function sedeCalc(){
+ const s=D.sedes,vt=sr(s['122'].ventas)+sr(s['58'].ventas),alT=sr(s['122'].blk['COMPRAS ALIMENTOS'])*2;
+ const out={};
+ for(const k of ['122','58']){const x=s[k],ven=sr(x.ventas),cats=sumBlk(x.blk),alx=cats['Alimentos'];
+  const sh=ven/vt,al=st.al==='p'?alT*sh:alx;cats['Alimentos']=al;const gas=S(Object.values(cats));
+  const m=MES.map((_,i)=>{const vi=s['122'].ventas[i]+s['58'].ventas[i],ai=s['122'].blk['COMPRAS ALIMENTOS'][i]*2,a=st.al==='p'?ai*x.ventas[i]/vi:x.blk['COMPRAS ALIMENTOS'][i];return x.ventas[i]-(x.gastos[i]-x.blk['COMPRAS ALIMENTOS'][i]+a)});
+  out[k]={ven,cats,gas,res:ven-gas,sh,m}}
+ return out;
+}
+function renderSedes(){
+ const o=sedeCalc(),a=o['122'],b=o['58'];
+ $('#sd-h').textContent=st.al==='x'?`Con la asignación del Excel la sede 58 pierde ${M(-b.res,1)}; vende el ${P(b.sh,0)} pero carga la mitad de los alimentos`:`Con alimentos en proporción a ventas, la sede 58 ${b.res>=0?'gana':'pierde'} ${M(Math.abs(b.res),1)} y la 122 deja ${M(a.res,1)}`;
+ $('#sd-duo').innerHTML=[['Calle 122',a],['Calle 58',b]].map(([n,x])=>`<div class="pan mini"><div class="lab">${n} · ${P(x.sh,0)} de las ventas</div><div class="big ${x.res<0?'neg':''}">${M(x.res,1)}</div><div style="font-size:14px;color:var(--mute)">Resultado antes de administración · margen ${P(x.res/x.ven)} · ventas ${M(x.ven,0)}</div></div>`).join('')+
+  `<div class="pan mini"><div class="lab">Las dos sedes juntas</div><div class="big">${M(a.res+b.res,1)}</div><div style="font-size:14px;color:var(--mute)">No cambia con la asignación: solo se mueve entre sedes</div></div>`;
+ setChart('c-sd',{title:'Resultado por sede',labels:rng(MES),tipL:rng(MESL),bars:[{name:'Calle 122',vals:rng(a.m),color:'var(--blk)'},{name:'Calle 58',vals:rng(b.m),color:'var(--red)'}]});
+ const ord=['Alimentos','Personal','Servicios públicos','Impuestos e IVA no descontable','Otros gastos operativos'];
+ $('#sd-stk').innerHTML=[['Calle 122',a],['Calle 58',b]].map(([n,x])=>{const parts=ord.map(k=>[k,(x.cats[k]||0)/x.ven]);const r=x.res/x.ven;
+  return `<div style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;font-weight:700"><span>${n}</span><span class="${r<0?'neg':''}">Resultado ${P(r)}</span></div><div class="stk">${parts.map(([k,v])=>`<span title="${k}: ${P(v)}" style="width:${Math.max(0,v*100)}%;background:${col(k)}"></span>`).join('')}${r>0?`<span style="width:${r*100}%;background:repeating-linear-gradient(45deg,var(--line) 0 4px,transparent 4px 8px)"></span>`:''}</div>
+  <div class="leg">${parts.map(([k,v])=>`<span><i style="background:${col(k)}"></i>${k} ${P(v)}</span>`).join('')}</div></div>`}).join('')+`<p class="note">El personal de la 58 cuesta ${M(b.cats['Personal'],0)} contra ${M(a.cats['Personal'],0)} en la 122, con ${P(1-b.ven/a.ven,0)} menos de ventas. Ese peso es real y no depende de la asignación de alimentos.</p>`;
+}
+
+function renderAdmin(){
+ const A=D.admin,blk=A.blk,rows=Object.keys(blk).map(k=>[k,sr(blk[k])]).filter(r=>Math.abs(r[1])>1000).sort((x,y)=>y[1]-x[1]);
+ const tot=S(rows.map(r=>r[1])),mx=rows[0][1];
+ $('#ad-h').textContent=`La administración costó ${M(tot,0)}: el ${P(tot/sr(D.general.ventas),1)} de las ventas, y el IVA no descontable pesa casi como el personal`;
+ $('#ad-rows').innerHTML=rows.map(([k,v],i)=>`<div class="r ${k==='PRORRATEO IVA'||k==='GASTOS FINANCIEROS'?'hl':''}"><div>${esc(nice(k))}</div><div class="t"><span style="width:${Math.max(.5,v/mx*100)}%"></span></div><div class="v">${M(v,1)}</div></div>`).join('');
+ setChart('c-fin',{title:'Gastos financieros',labels:rng(MES),tipL:rng(MESL),bars:[{name:'Gastos financieros',vals:rng(A.fin),color:'var(--red)'}]});
+ const f=A.fin;$('#fin-note').textContent=`Pasaron de ${M(f[0])} en enero a ${M(f[8])} en septiembre (+${P(f[8]/f[0]-1,0)}) y siguen cerca de ${M(f[10],0)} en noviembre. Es la señal de más deuda o más costo de financiación.`;
+ const oth=MES.map((_,i)=>A.total[i]-blk['MANO DE OBRA'][i]-blk['PRORRATEO IVA'][i]-blk['GASTOS FINANCIEROS'][i]);
+ setChart('c-ad',{title:'Gasto de administración mensual',stack:1,labels:rng(MES),tipL:rng(MESL),bars:[{name:'Personal',vals:rng(blk['MANO DE OBRA']),color:'var(--blk)'},{name:'Prorrateo IVA',vals:rng(blk['PRORRATEO IVA']),color:'var(--red)'},{name:'Financieros',vals:rng(blk['GASTOS FINANCIEROS']),color:'var(--pink)'},{name:'Resto',vals:rng(oth),color:'var(--gray)'}],extra:i=>`<div>Total: <b>${M(A.total[i+st.m0])}</b></div>`});
+}
+
+function renderHE(){
+ const he=D.he,res=D.he_res,det=MES.map((_,i)=>S(he.map(p=>p.m[i])));
+ const tl=sr(res),td=sr(det),pers=sr(D.general.blk['MANO DE OBRA']);
+ const act=he.filter(p=>sr(p.m)>0).length;
+ $('#he-h').textContent=`Las horas extra son estructurales: ${M(tl,0)} en el periodo, ${P(tl/pers)} del costo de personal, repartidas entre ${act} trabajadores`;
+ $('#he-duo').innerHTML=[['Registrado en contabilidad',M(tl,1),`${P(tl/sr(D.general.ventas))} de las ventas`],['Explicado por el detalle',M(td,1),st.m1===10?'noviembre no tiene detalle por persona':'hoja HORAS EXTRA'],['Sin explicar',M(tl-td,1),'diferencia entre libro y detalle']].map((x,i)=>`<div class="pan mini"><div class="lab">${x[0]}</div><div class="big ${i===2&&tl-td>1e5?'neg':''}">${x[1]}</div><div style="font-size:14px;color:var(--mute)">${x[2]}</div></div>`).join('');
+ setChart('c-he',{title:'Horas extra mensuales',labels:rng(MES),tipL:rng(MESL),bars:[{name:'Registrado',vals:rng(res),color:'var(--blk)'},{name:'Detalle',vals:rng(det),color:'var(--pink)'}]});
+ const q=($('#he-q').value||'').toLowerCase(),mx=Math.max(...he.flatMap(p=>p.m));
+ const rows=he.map(p=>({...p,t:sr(p.m),k:rng(p.m).filter(v=>v>0).length})).filter(p=>p.n.toLowerCase().includes(q)).sort((a,b)=>b.t-a.t);
+ const ms=rng(MES);
+ $('#he-t').innerHTML=`<thead><tr><th>Trabajador</th><th class="n">Meses</th><th class="n">Total</th><th class="n">Promedio mes</th>${ms.map(m=>`<th class="hm">${m}</th>`).join('')}</tr></thead><tbody>`+(rows.length?rows.map(p=>`<tr><td style="white-space:nowrap">${esc(p.n)}</td><td class="n">${p.k}</td><td class="n">${M(p.t,2)}</td><td class="n">${p.k?M(p.t/p.k,2):'–'}</td>${rng(p.m).map(v=>`<td class="hm" style="background:${v?`color-mix(in srgb,var(--red) ${Math.round(15+v/mx*70)}%,transparent)`:'transparent'};color:${v/mx>.55?'#fff':'inherit'}">${v?nf(0).format(v/1e3):''}</td>`).join('')}</tr>`).join(''):`<tr><td colspan="${4+ms.length}">Ningún trabajador coincide con la búsqueda.</td></tr>`)+`</tbody><tfoot><tr><th>Valores de los meses en miles de pesos</th><th></th><th class="n">${M(S(rows.map(r=>r.t)),1)}</th><th colspan="${1+ms.length}"></th></tr></tfoot>`;
+}
+
+function renderVentas(){
+ const U=D.ventas_u,keys=Object.keys(U);if(!st.units)st.units=keys.slice();
+ $('#vt-chips').innerHTML=keys.map(k=>`<button class="chip" data-u="${esc(k)}" aria-pressed="${st.units.includes(k)}">${esc(k)}</button>`).join('');
+ const sel=keys.filter(k=>st.units.includes(k)),y25=MES.map((_,i)=>S(sel.map(k=>U[k].y25[i]))),y26=MES.map((_,i)=>S(sel.map(k=>U[k].y26[i])));
+ const a=sr(y25),b=sr(y26),v=a?b/a-1:0;
+ $('#vt-h').textContent=sel.length?`Las ventas ${v<0?'cayeron':'crecieron'} ${P(Math.abs(v))} frente a 2025 (${M(b-a,0)})${sel.length===keys.length?'; la heladería y el restaurante de la 58 explican la caída':''}`:'Seleccione al menos un punto de venta';
+ $('#vt-ct').textContent=sel.length===keys.length?'Ventas mensuales, todos los puntos':'Ventas mensuales: '+sel.join(', ');
+ setChart('c-vt',{title:'Ventas 2025 y 2026',labels:rng(MES),tipL:rng(MESL),bars:[{name:'2025',vals:rng(y25),color:'var(--gray)'},{name:'2026',vals:rng(y26),color:'var(--red)'}],extra:i=>{const j=i+st.m0,d=y25[j]?y26[j]/y25[j]-1:0;return `<div>Variación: <b>${d>=0?'+':''}${P(d)}</b></div>`}});
+ const rows=keys.map(k=>{const p=sr(U[k].y25),q=sr(U[k].y26);let w=null;rng(MES).forEach((m,i)=>{const j=i+st.m0,d=U[k].y26[j]/U[k].y25[j]-1;if(w===null||d<w[1])w=[MESL[j],d]});return [k,p,q,q/p-1,w]});
+ $('#vt-t').innerHTML=`<thead><tr><th>Punto</th><th class="n">2025</th><th class="n">2026</th><th class="n">Var.</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r[0])}<div style="font-size:12px;color:var(--mute)">Peor mes: ${r[4][0]} ${P(r[4][1],0)}</div></td><td class="n">${M(r[1],0)}</td><td class="n">${M(r[2],0)}</td><td class="n ${r[3]<0?'neg':''}">${r[3]>=0?'+':''}${P(r[3])}</td></tr>`).join('')}</tbody>`;
+ const r122=U['Restaurante 122'];$('#vt-note').textContent=`Ojo con noviembre en la 122: ${M(r122.y26[10],0)} contra ${M(r122.y25[10],0)} en 2025 (${P(r122.y26[10]/r122.y25[10]-1)}). Es el peor mes del año para la sede que sostiene el negocio. Diciembre de 2025 vendió ${M(S(Object.values(U).map(u=>u.y25[11])),0)}: es la meta a superar.`;
+}
+$('#vt-chips').addEventListener('click',e=>{const b=e.target.closest('[data-u]');if(!b)return;const k=b.dataset.u;st.units=st.units.includes(k)?st.units.filter(x=>x!==k):[...st.units,k];renderVentas()});
+
+function renderComp(){
+ const C=D.comp,yrs=Object.keys(C),v25=MES.map((_,i)=>S(Object.values(D.ventas_u).map(u=>u.y25[i])));
+ const row=y=>{const c=C[y],ing=y==='2025'&&st.cb==='c'?sr(v25):sr(c.ing),pe=sr(c.per),al=sr(c.ali),se=sr(c.ser);return {y,ing,pe,al,se,mg:ing-pe-al-se}};
+ const R=yrs.map(row),a=R[3],b=R[4];
+ $('#cp-h').textContent=`El margen de 2026 es el más bajo de cinco años: ${M(b.mg,0)}, ${P(b.mg/a.mg-1,0)} frente a 2025${st.cb==='c'?' con la base corregida':''}`;
+ setChart('c-cp',{title:'Margen por año',labels:yrs,bars:[{name:'Margen',vals:R.map(r=>r.mg),color:(v,i)=>i===4?'var(--red)':'var(--blk)'}],labelBars:R.map(r=>r.mg),labelFmt:(v,i)=>`${nf(0).format(v/1e6)} · ${P(v/R[i].ing,0)}`,extra:i=>`<div>Ingresos: <b>${M(R[i].ing)}</b></div>`});
+ $('#cp-t').innerHTML=`<thead><tr><th>Año</th><th class="n">Ingresos</th><th class="n">Alimentos</th><th class="n">Personal</th><th class="n">Servicios</th></tr></thead><tbody>${R.map(r=>`<tr><td>${r.y}${r.y==='2025'&&st.cb==='x'?' *':''}</td><td class="n">${M(r.ing,0)}</td><td class="n">${P(r.al/r.ing)}</td><td class="n ${r.y==='2026'?'neg':''}">${P(r.pe/r.ing)}</td><td class="n">${P(r.se/r.ing)}</td></tr>`).join('')}</tbody>`;
+}
+
+function renderObra(){
+ const O=D.obra,yrl=['2018','2021','2022','2023','2024','2025','2026'];
+ const prov=i=>S(O.prov.map(p=>i<6?p.y[i]:p.m[i-6]));
+ const agg=f=>{const a=[];for(let i=0;i<6;i++)a.push(f(i));let s=0;for(let i=6;i<16;i++)s+=f(i);a.push(s);return a};
+ const pv=agg(prov),su=agg(i=>O.sueldos[i]+O.soto[i]),ot=agg(i=>O.caja_p[i]+O.efectivo[i]+(i===4?O.gerventas:0));
+ const tot=O.tot_costos,src=S(O.pag_rest)+S(O.anticipos)+S(O.personales);
+ const c26=pv[6]+su[6]+ot[6];
+ $('#ob-duo').innerHTML=[['Costo acumulado registrado',M(tot,0),'2018 a octubre de 2026'],['Costo 2026',M(c26,0),'enero a octubre'],['Fuentes registradas',M(src,0),'restaurante, socios y anticipos'],['Fuentes sin conciliar',M(src-tot,0),'más pagos que costos registrados']].map((x,i)=>`<div class="pan mini"><div class="lab">${x[0]}</div><div class="big ${i===3?'neg':''}">${x[1]}</div><div style="font-size:14px;color:var(--mute)">${x[2]}</div></div>`).join('');
+ setChart('c-ob',{title:'Costo de la obra por año',stack:1,labels:yrl,bars:[{name:'Proveedores',vals:pv,color:'var(--blk)'},{name:'Sueldos y arquitectura',vals:su,color:'var(--red)'},{name:'Caja menor y otros',vals:ot,color:'var(--pink)'}],extra:i=>`<div>Total: <b>${M(pv[i]+su[i]+ot[i])}</b></div>`});
+ const S3=[['Pagos desde el restaurante',S(O.pag_rest),'var(--red)'],['Cuentas personales de socios',S(O.personales),'var(--blk)'],['Anticipos de apartamentos',S(O.anticipos),'var(--pink)']];
+ $('#ob-src').innerHTML=`<div class="lab" style="color:var(--mute);font-size:14px">Fuentes · ${M(src,0)}</div><div class="stk" style="height:40px">${S3.map(x=>`<span style="width:${x[1]/src*100}%;background:${x[2]}" title="${x[0]}"></span>`).join('')}</div>
+ <div class="lab" style="color:var(--mute);font-size:14px;margin-top:12px">Costos registrados · ${M(tot,0)}</div><div class="stk" style="height:40px;width:${tot/src*100}%"><span style="width:100%;background:var(--gray)"></span></div>
+ <div class="hrows" style="margin-top:16px">${S3.map(x=>`<div class="r"><div><i class="sw" style="background:${x[2]}"></i>${x[0]}</div><div style="color:var(--mute)">${P(x[1]/src,0)} de las fuentes</div><div class="v">${M(x[1],0)}</div></div>`).join('')}</div>`;
+ $('#ob-note').textContent=`Las fuentes superan los costos en ${M(src-tot,0)}. Además, la celda "Total abonos y pagos realizados" (B105) solo repite el total de costos, así que el libro no tiene hoy un control real entre lo pagado y lo causado.`;
+ const m26=MES.slice(0,10).map((_,i)=>prov(6+i)+O.sueldos[6+i]+O.caja_p[6+i]),pr=O.pag_rest.slice(6);
+ setChart('c-ob26',{title:'Obra 2026',labels:MES.slice(0,10),tipL:MESL.slice(0,10),bars:[{name:'Costo de obra',vals:m26,color:'var(--blk)'},{name:'Pagado por el restaurante',vals:pr,color:'var(--red)'}]});
+ const q=($('#pv-q').value||'').toLowerCase(),list=O.prov.map(p=>({n:p.n,v:st.pv==='h'?p.t:S(p.m)})).filter(p=>p.v>0&&p.n.toLowerCase().includes(q)).sort((a,b)=>b.v-a.v),top=q?list:list.slice(0,12),mx=Math.max(1,...top.map(p=>p.v));
+ $('#pv-rows').innerHTML=top.length?top.map((p,i)=>`<div class="r ${i<3&&!q?'hl':''}"><div>${esc(p.n.charAt(0)+p.n.slice(1).toLowerCase())}</div><div class="t"><span style="width:${p.v/mx*100}%"></span></div><div class="v">${M(p.v,0)}</div></div>`).join(''):'<p style="color:var(--mute)">Ningún proveedor coincide con la búsqueda.</p>';
+}
+$('#he-q').addEventListener('input',renderHE);$('#pv-q').addEventListener('input',renderObra);
+
+/* ---------- hallazgos ---------- */
+const HZ=[
+ {p:'Crítico',c:'Cierto',a:'Sedes',t:'La sede 58 carga la mitad de las compras de alimentos sin importar lo que vende',x:'En la hoja 58 la fila de compras de alimentos es una copia de la 122 (=\'122\'!B10). Cada sede carga $742,7 M aunque la 58 vende el 41%. Con una asignación proporcional, la 58 pasa de perder $98,8 M a ganar $38,6 M y la 122 baja de $484,2 M a $346,8 M.',r:'Registrar las compras por centro de costo (sede) o asignarlas por consumo real. Mientras tanto, no tomar decisiones sobre la 58 con este resultado.',s:'58',cell:'B10'},
+ {p:'Crítico',c:'Cierto',a:'Resultado',t:'Sin el arriendo, los restaurantes y la administración pierden dinero',x:'De enero a noviembre, ventas de $2.980,2 M contra gastos operativos de $3.131,1 M: pérdida de $150,9 M. El arriendo ($263,5 M) deja el resultado en +$112,6 M, un margen de 3,8%.',r:'Tratar el arriendo como ingreso aparte y fijar una meta de resultado propia para la operación de restaurantes.',s:'GENERAL',cell:'N45'},
+ {p:'Crítico',c:'Cierto',a:'Obra y caja',t:'El restaurante pagó $1.603,9 M de la obra en 2026, catorce veces su resultado operativo',x:'Hoja OBRA, fila "Pagos restaurante": $1.603,9 M de enero a septiembre y $5.958,3 M desde 2023. Los gastos financieros subieron de $7,5 M en enero a $10,4 M en septiembre (+39%). Que la diferencia se esté cubriendo con deuda es probable, pero hay que confirmarlo con extractos.',r:'Hacer un flujo de caja a 13 semanas con la obra incluida y fijar un tope mensual de traslados del restaurante a la obra.',s:'OBRA',cell:'T115'},
+ {p:'Alto',c:'Requiere validación',a:'Propinas',t:'Se registran $215,1 M de propinas como ingreso y solo $83,9 M como pagadas',x:'En GENERAL las propinas suman como ingreso de la empresa y salen solo en parte. La diferencia es de $131,2 M. La Ley 1935 de 2018 establece que la propina es de los trabajadores, no del establecimiento.',r:'Llevar las propinas a una cuenta por pagar a terceros, conciliar lo recaudado contra lo repartido y documentar el reparto.',s:'GENERAL',cell:'N9'},
+ {p:'Alto',c:'Cierto',a:'Costos',t:'Los alimentos se llevan casi la mitad de cada venta',x:'Las compras de alimentos son el 49,8% de las ventas en 2026; con la base corregida, 2025 estaba en 50,3%. Es un problema de siempre, no de este año. En restaurantes de servicio a la mesa lo usual ronda el 30% a 35% (referencia general del sector, probable).',r:'Inventario físico mensual, costeo de recetas y comparar compras contra consumo. Hoy se registran compras, no costo de lo vendido.',s:'RESTAURANTE',cell:'N10'},
+ {p:'Alto',c:'Cierto',a:'Presentación',t:'La utilidad de −$1.214,5 M de la hoja GENERAL no sirve para decidir',x:'Mezcla la obra como gasto de enero a junio ($1.398,7 M) y la omite de julio a octubre ($401,3 M). Además los ingresos de agosto, octubre y noviembre suman hasta la fila 8 y dejan fuera las propinas ($59,5 M).',r:'Separar tres informes: operación por sede, administración y control del proyecto de obra (inversión, no gasto del mes).',s:'GENERAL',cell:'H43'},
+ {p:'Medio',c:'Cierto',a:'Personal',t:'El personal pasó de 27,9% a 31,8% de las ventas',x:'Con la base corregida de 2025. Septiembre tuvo un pico: $114,7 M en personal (promedio de los otros meses: $83,3 M) y $45,9 M en la administración. Puede ser una liquidación, pero no hay soporte en el libro.',r:'Soportar el pico de septiembre y revisar la planta de la sede 58, que cuesta más que la 122 vendiendo 31% menos.',s:'RESTAURANTE',cell:'J11'},
+ {p:'Medio',c:'Cierto',a:'Horas extra',t:'Las horas extra son el 15,4% del costo de personal y el detalle no cuadra',x:'$145,5 M registrados de enero a noviembre entre 33 personas. El detalle por trabajador explica $127,0 M (hasta octubre); faltan $3,9 M de julio, septiembre y octubre y no hay detalle de noviembre ($14,6 M). Con la jornada de 42 horas semanales desde julio de 2026 (Ley 2101 de 2021), es probable que la presión siga si no se ajustan los turnos.',r:'Rediseñar turnos y evaluar una contratación adicional frente al costo de horas extra recurrentes; completar el detalle de noviembre.',s:'HORAS EXTRA',cell:'M42'},
+ {p:'Medio',c:'Cierto',a:'Ventas',t:'Las ventas bajan 4,3% y noviembre fue el peor mes en la 122',x:'Heladería 122 −19,8%, restaurante 58 −9,9%, local 58 −3,3%, restaurante 122 −0,5%. En noviembre la 122 vendió $144,1 M contra $179,6 M en 2025 (−19,8%).',r:'Revisar qué pasó en noviembre en la 122 (aforo, cierres, competencia) y definir plan comercial para diciembre.',s:'VENTAS',cell:'G30'},
+ {p:'Medio',c:'Cierto',a:'Comparativo',t:'La hoja COMPARATIVO compara 2025 y 2026 con bases distintas',x:'2025 toma la fila INGRESOS de otro libro (con impuesto al consumo y otros), 2026 solo las ventas. La hoja muestra −14,0% en ingresos; la caída real es −4,3%. El margen comparable sí baja: de $502,6 M a $372,5 M (−25,9%).',r:'Vincular 2025 a la misma fila de ventas y quitar el vínculo a un libro externo.',s:'COMPARATIVO',cell:'C22'},
+ {p:'Medio',c:'Cierto',a:'Obra',t:'Las fuentes de la obra superan sus costos en $638,8 M y no hay conciliación',x:'Fuentes: $10.867,0 M (restaurante 55%, cuentas personales 33%, anticipos 12%). Costos: $10.228,2 M. La celda de control B105 es una copia del total de costos. Además, los gastos de caja menor ($201,2 M) no coinciden con los pagos de caja menor ($152,6 M).',r:'Conciliar fuentes contra usos por año y aclarar los $3.626,8 M de cuentas personales: deben quedar como aporte o préstamo de socios.',s:'OBRA',cell:'B105'},
+ {p:'Medio',c:'Cierto',a:'Fórmulas',t:'Quince acumulados de RESTAURANTE suman solo de enero a mayo',x:'Ingresos, gastos, mano de obra, depreciación, ICA y otros usan SUM(B:F), mientras alimentos y horas extra suman a noviembre. El acumulado de ingresos dice $1.500,4 M; el real es $3.218,6 M. La columna 2025 está digitada a mano.',r:'Unificar las fórmulas a SUM(B:M) y vincular 2025 al libro del año anterior.',s:'RESTAURANTE',cell:'N4'},
+ {p:'Bajo',c:'Cierto',a:'Fórmulas',t:'Otros errores de vínculo en el libro',x:'Menaje de agosto en GENERAL toma la fila de papelería; acueducto de mayo, junio y noviembre no está vinculado ($9,6 M fuera); la mano de obra de ADMIN en marzo está digitada; el ICA total está en ADMIN y también en cada sede ($28,8 M doble si se suman las partes); la renta del 35% se calcula mes a mes y da renta negativa en meses con pérdida.',r:'Pasar el libro por una revisión de vínculos y dejar una hoja de control con cuadres automáticos.',s:'GENERAL',cell:'I23'},
+ {p:'Bajo',c:'Probable',a:'Administración',t:'El prorrateo de IVA es el 34% del gasto de administración',x:'$173,9 M de IVA no descontable. Es probable que una parte venga de compras de la obra, que deberían ir al costo del proyecto y no al gasto del restaurante.',r:'Revisar con el contador la base del prorrateo y llevar a la obra el IVA que le corresponde.',s:'ADMIN',cell:'N27'}
+];
+const PLAN=[
+ ['Esta semana','Flujo de caja a 13 semanas con la obra incluida, y tope mensual de traslados del restaurante a la obra.'],
+ ['Este mes','Separar el informe en tres: operación por sede, administración y control de la obra como inversión.'],
+ ['Este mes','Propinas: cuenta por pagar a terceros, conciliación de lo recaudado contra lo repartido en 2026.'],
+ ['Diciembre','Compras de alimentos por sede, inventario físico de cierre y costeo de las 20 recetas que más venden.'],
+ ['Enero','Plan de turnos por sede con la jornada de 42 horas, revisión de planta de la 58 y meta de horas extra.'],
+ ['Enero','Reparar el Excel: acumulados, vínculos, bases del comparativo y hoja de cuadres.'],
+ ['Primer trimestre','Conciliación de fuentes y usos de la obra, y definición contable de los $3.626,8 M de cuentas personales.']];
+const PR=['Todos','Crítico','Alto','Medio','Bajo'];let hzF='Todos';
+function renderHZ(){
+ $('#hz-chips').innerHTML=PR.map(p=>`<button class="chip" data-p="${p}" aria-pressed="${hzF===p}">${p}${p==='Todos'?'':' · '+HZ.filter(h=>h.p===p).length}</button>`).join('');
+ $('#hz').innerHTML=HZ.filter(h=>hzF==='Todos'||h.p===hzF).map((h,i)=>`<article class="card"><div class="tags"><span class="tag ${h.p==='Crítico'?'crit':h.p==='Alto'?'alto':''}">${h.p}</span><span class="tag">${h.a}</span><span class="tag">${h.c}</span></div><h3>${esc(h.t)}</h3><p>${esc(h.x)}</p><p class="rec"><b>Qué hacer:</b> ${esc(h.r)}</p><button class="btn" data-go="${esc(h.s)}!${h.cell}">Ver ${esc(h.s)}!${h.cell} en el Excel</button></article>`).join('');
+ $('#plan').innerHTML=PLAN.map(p=>`<li><b>${p[0]}.</b> ${esc(p[1])}</li>`).join('');
+}
+$('#hz-chips').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(b){hzF=b.dataset.p;renderHZ()}});
+$('#hz').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const[s,c]=b.dataset.go.split('!');xl.sheet=s;xl.sel=c;xl.q='';$('#xl-q').value='';location.hash='excel';});
+
+/* ---------- Excel ---------- */
+const FL={};
+const fl=(s,cells,t)=>cells.forEach(c=>FL[s+'!'+c]=t);
+fl('RESTAURANTE',['N4','N5','N7','N9','N11','N14','N15','N22','N27','N29','N30'],'Acumulado parcial: la fórmula suma solo enero a mayo (B:F).');
+fl('RESTAURANTE',['N17'],'Acumulado parcial: suma solo enero a agosto (B:I).');fl('RESTAURANTE',['N21'],'Acumulado parcial: suma enero a octubre (B:K).');fl('RESTAURANTE',['N23'],'Acumulado parcial: suma enero a julio (B:H).');fl('RESTAURANTE',['N28'],'Acumulado parcial: suma enero a junio (B:G).');
+fl('RESTAURANTE',['O4','O5','O9','O33','O35'],'Valor de 2025 digitado a mano, sin vínculo ni periodo verificable.');
+fl('RESTAURANTE',['B11','C11','D11','F11','G11','H11','I11','J11','K11','L11'],'Mano de obra armada con sumas de constantes digitadas, sin vínculo a nómina.');
+fl('RESTAURANTE',['N10'],'Compras de alimentos: 49,8% de las ventas del restaurante.');
+fl('GENERAL',['I5','K5','L5'],'El total de ingresos suma hasta la fila 8 y deja fuera las propinas del mes.');
+fl('GENERAL',['H43','I43','J43','K43','L43'],'Gastos de obra sin vincular de julio en adelante ($401,3 M en la hoja OBRA).');
+fl('GENERAL',['N9','N40'],'Propinas: $215,1 M como ingreso frente a $83,9 M pagados.');
+fl('GENERAL',['N45','N47'],'Utilidad que mezcla la obra (solo enero a junio) con la operación.');
+fl('GENERAL',['I23'],'Menaje de agosto toma la fila de papelería de RESTAURANTE (I23).');
+fl('GENERAL',['F16','G16','L16'],'Acueducto sin vincular: RESTAURANTE tiene valor para este mes.');
+fl('58',['B10','C10','D10','E10','F10','G10','H10','I10','J10','K10','L10'],'Compras de alimentos copiadas de la sede 122: cada sede carga el 50%.');
+fl('ADMIN',['D13'],'Valor digitado; los demás meses usan fórmula.');fl('ADMIN',['N29'],'ICA total de la empresa; las sedes también registran ICA.');fl('ADMIN',['N27'],'Prorrateo de IVA: 34% del gasto de administración.');
+fl('HORAS EXTRA',['I42','K42','L42'],'No cuadra con las horas extra registradas en RESTAURANTE para el mes.');fl('HORAS EXTRA',['M42'],'Noviembre sin detalle por trabajador; RESTAURANTE registra $14,6 M.');
+fl('VENTAS',['G30'],'Restaurante 122, noviembre 2026: −19,8% frente a 2025.');fl('VENTAS',['K3'],'La variación se calcula como 1 − 2025/2026; lo usual es 2026/2025 − 1.');
+fl('COMPARATIVO',['C22','C23','C24','C25','C26','C27','C29','C30','C31','C32','C33','C34'],'Ingresos 2025 vinculados a la fila INGRESOS de otro libro; 2026 usa solo ventas.');
+fl('OBRA',['B105'],'Repite el total de costos (B104): no es un control independiente de pagos.');fl('OBRA',['T115'],'Pagos hechos desde el restaurante: $5.958,3 M desde 2023.');fl('OBRA',['T117'],'Cuentas personales: $3.626,8 M sin clasificación como aporte o préstamo.');
+const xl={sheet:'RESTAURANTE',sel:null,q:''};
+const L=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
+function renderXL(){
+ $('#xl-tabs').innerHTML=D.raw.map(s=>`<button role="tab" data-s="${esc(s.n)}" aria-current="${s.n===xl.sheet}">${esc(s.n)}</button>`).join('');
+ const sh=D.raw.find(s=>s.n===xl.sheet)||D.raw[0],nc=Math.max(...sh.rows.map(r=>r.length)),q=xl.q.toLowerCase();let hits=0,flags=0;
+ let h=`<table><thead><tr><th></th>${Array.from({length:nc},(_,i)=>`<th>${L(i)}</th>`).join('')}</tr></thead><tbody>`;
+ sh.rows.forEach((r,ri)=>{h+=`<tr><td class="rn">${ri+1}</td>`;for(let ci=0;ci<nc;ci++){const[v,f]=r[ci]||[null,null],a=L(ci)+(ri+1),k=sh.n+'!'+a,isn=typeof v==='number';
+  const txt=v===null?'':isn?nf(Math.abs(v)<10&&v%1?2:0).format(v):String(v);const hit=q&&txt.toLowerCase().includes(q);if(hit)hits++;if(FL[k])flags++;
+  h+=`<td class="${v!==null||f||FL[k]?'c':''} ${isn?'nm':''} ${f?'f':''} ${FL[k]?'flag':''} ${hit?'hit':''} ${xl.sel===a?'sel':''}" data-a="${a}" ${v!==null||FL[k]?'tabindex="0"':''}>${esc(txt)}</td>`}h+='</tr>'});
+ $('#xl').innerHTML=h+'</tbody></table>';
+ $('#xl-cnt').textContent=`${flags} observaciones en esta hoja`+(q?` · ${hits} coincidencias`:'');
+ pick(xl.sel,true);
+}
+function pick(a,scroll){
+ const sh=D.raw.find(s=>s.n===xl.sheet);if(!a){$('#xl-a').textContent='–';$('#xl-f').textContent='Seleccione una celda';$('#xl-n').style.display='none';return}
+ xl.sel=a;$$('#xl td.sel').forEach(t=>t.classList.remove('sel'));const td=$(`#xl td[data-a="${a}"]`);if(td){td.classList.add('sel');if(scroll)td.scrollIntoView({block:'center',inline:'center'})}
+ const m=a.match(/([A-Z]+)(\d+)/),ci=[...m[1]].reduce((s,c)=>s*26+c.charCodeAt(0)-64,0)-1,ri=+m[2]-1,[v,f]=(sh.rows[ri]||[])[ci]||[null,null];
+ $('#xl-a').textContent=a;$('#xl-f').textContent=f||(v===null?'(vacía)':typeof v==='number'?nf(2).format(v):String(v));
+ const n=FL[sh.n+'!'+a];$('#xl-n').style.display=n?'block':'none';$('#xl-n').textContent=n?'Observación 2R: '+n:'';
+}
+$('#xl-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){xl.sheet=b.dataset.s;xl.sel=null;renderXL()}});
+$('#xl').addEventListener('click',e=>{const t=e.target.closest('td[data-a]');if(t)pick(t.dataset.a)});
+$('#xl').addEventListener('keydown',e=>{if(e.key==='Enter'){const t=e.target.closest('td[data-a]');if(t)pick(t.dataset.a)}});
+let qT;$('#xl-q').addEventListener('input',e=>{clearTimeout(qT);qT=setTimeout(()=>{xl.q=e.target.value;renderXL()},200)});
+
+/* ---------- render ---------- */
+function render(){if(!D)return;const c=core();renderKpis(c);const v=st.view;
+ if(v==='resumen')renderResumen(c);if(v==='sedes')renderSedes();if(v==='admin')renderAdmin();if(v==='horas-extra')renderHE();if(v==='ventas')renderVentas();if(v==='comparativo')renderComp();if(v==='obra')renderObra();if(v==='hallazgos')renderHZ();if(v==='excel')renderXL();
+ $('.per').style.visibility=v==='obra'||v==='hallazgos'||v==='excel'?'hidden':'visible';}
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{D=j;$('#loading').remove();show(location.hash.slice(1)||'resumen')}).catch(e=>{$('#loading').textContent='No se pudieron cargar los datos del informe ('+e.message+'). Recargue la página.'});
+}
+</script>
+</body>
+</html>
