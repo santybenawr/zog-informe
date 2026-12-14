@@ -464,7 +464,7 @@ function renderObra(){
  $('#ob-src').innerHTML=`<div class="lab" style="color:var(--mute);font-size:14px">Fuentes · ${M(src,0)}</div><div class="stk" style="height:40px">${S3.map(x=>`<span style="width:${x[1]/src*100}%;background:${x[2]}" title="${x[0]}"></span>`).join('')}</div>
  <div class="lab" style="color:var(--mute);font-size:14px;margin-top:12px">Costos registrados · ${M(tot,0)}</div><div class="stk" style="height:40px;width:${tot/src*100}%"><span style="width:100%;background:var(--gray)"></span></div>
  <div class="hrows" style="margin-top:16px">${S3.map(x=>`<div class="r"><div><i class="sw" style="background:${x[2]}"></i>${x[0]}</div><div style="color:var(--mute)">${P(x[1]/src,0)} de las fuentes</div><div class="v">${M(x[1],0)}</div></div>`).join('')}</div>`;
- $('#ob-note').textContent=`Las fuentes superan los costos en ${M(src-tot,0)}. Además, la celda "Total abonos y pagos realizados" (B105) solo repite el total de costos, así que el libro no tiene hoy un control real entre lo pagado y lo causado.`;
+ $('#ob-note').textContent='';
  const m26=MES.slice(0,10).map((_,i)=>prov(6+i)+O.sueldos[6+i]+O.caja_p[6+i]),pr=O.pag_rest.slice(6);
  setChart('c-ob26',{title:'Obra 2026',labels:MES.slice(0,10),tipL:MESL.slice(0,10),bars:[{name:'Costo de obra',vals:m26,color:'var(--blk)'},{name:'Pagado por el restaurante',vals:pr,color:'var(--red)'}]});
  const q=($('#pv-q').value||'').toLowerCase(),list=O.prov.map(p=>({n:p.n,v:st.pv==='h'?p.t:S(p.m)})).filter(p=>p.v>0&&p.n.toLowerCase().includes(q)).sort((a,b)=>b.v-a.v),top=q?list:list.slice(0,12),mx=Math.max(1,...top.map(p=>p.v));
@@ -479,13 +479,10 @@ const HZ=[
  {p:'Crítico',c:'Cierto',a:'Obra y caja',t:'El restaurante pagó $1.603,9 M de la obra en 2026, catorce veces su resultado operativo',x:'Hoja OBRA, fila "Pagos restaurante": $1.603,9 M de enero a septiembre y $5.958,3 M desde 2023. Los gastos financieros subieron de $7,5 M en enero a $10,4 M en septiembre (+39%). Que la diferencia se esté cubriendo con deuda es probable, pero hay que confirmarlo con extractos.',r:'Hacer un flujo de caja a 13 semanas con la obra incluida y fijar un tope mensual de traslados del restaurante a la obra.',s:'OBRA',cell:'T115'},
  {p:'Alto',c:'Requiere validación',a:'Propinas',t:'Se registran $215,1 M de propinas como ingreso y solo $83,9 M como pagadas',x:'En GENERAL las propinas suman como ingreso de la empresa y salen solo en parte. La diferencia es de $131,2 M. La Ley 1935 de 2018 establece que la propina es de los trabajadores, no del establecimiento.',r:'Llevar las propinas a una cuenta por pagar a terceros, conciliar lo recaudado contra lo repartido y documentar el reparto.',s:'GENERAL',cell:'N9'},
  {p:'Alto',c:'Cierto',a:'Costos',t:'Los alimentos se llevan casi la mitad de cada venta',x:'Las compras de alimentos son el 49,8% de las ventas en 2026; con la base corregida, 2025 estaba en 50,3%. Es un problema de siempre, no de este año. En restaurantes de servicio a la mesa lo usual ronda el 30% a 35% (referencia general del sector, probable).',r:'Inventario físico mensual, costeo de recetas y comparar compras contra consumo. Hoy se registran compras, no costo de lo vendido.',s:'RESTAURANTE',cell:'N10'},
- {p:'Alto',c:'Cierto',a:'Presentación',t:'La utilidad de −$1.214,5 M de la hoja GENERAL no sirve para decidir',x:'Mezcla la obra como gasto de enero a junio ($1.398,7 M) y la omite de julio a octubre ($401,3 M). Además los ingresos de agosto, octubre y noviembre suman hasta la fila 8 y dejan fuera las propinas ($59,5 M).',r:'Separar tres informes: operación por sede, administración y control del proyecto de obra (inversión, no gasto del mes).',s:'GENERAL',cell:'H43'},
+ {p:'Alto',c:'Cierto',a:'Presentación',t:'La utilidad de −$1.225,1 M de la hoja GENERAL no sirve para decidir',x:'Mezcla la obra como gasto de enero a junio ($1.398,7 M) y la omite de julio a octubre ($401,3 M). Además los ingresos de agosto, octubre y noviembre suman hasta la fila 8 y dejan fuera las propinas ($59,5 M).',r:'Separar tres informes: operación por sede, administración y control del proyecto de obra (inversión, no gasto del mes).',s:'GENERAL',cell:'H43'},
  {p:'Medio',c:'Cierto',a:'Personal',t:'El personal pasó de 27,9% a 31,8% de las ventas',x:'Con la base corregida de 2025. Septiembre tuvo un pico: $114,7 M en personal (promedio de los otros meses: $83,3 M) y $45,9 M en la administración. Puede ser una liquidación, pero no hay soporte en el libro.',r:'Soportar el pico de septiembre y revisar la planta de la sede 58, que cuesta más que la 122 vendiendo 31% menos.',s:'RESTAURANTE',cell:'J11'},
  {p:'Medio',c:'Cierto',a:'Horas extra',t:'Las horas extra son el 15,4% del costo de personal y el detalle no cuadra',x:'$145,5 M registrados de enero a noviembre entre 33 personas. El detalle por trabajador explica $127,0 M (hasta octubre); faltan $3,9 M de julio, septiembre y octubre y no hay detalle de noviembre ($14,6 M). Con la jornada de 42 horas semanales desde julio de 2026 (Ley 2101 de 2021), es probable que la presión siga si no se ajustan los turnos.',r:'Rediseñar turnos y evaluar una contratación adicional frente al costo de horas extra recurrentes; completar el detalle de noviembre.',s:'HORAS EXTRA',cell:'M42'},
  {p:'Medio',c:'Cierto',a:'Ventas',t:'Las ventas bajan 4,3% y noviembre fue el peor mes en la 122',x:'Heladería 122 −19,8%, restaurante 58 −9,9%, local 58 −3,3%, restaurante 122 −0,5%. En noviembre la 122 vendió $144,1 M contra $179,6 M en 2025 (−19,8%).',r:'Revisar qué pasó en noviembre en la 122 (aforo, cierres, competencia) y definir plan comercial para diciembre.',s:'VENTAS',cell:'G30'},
- {p:'Medio',c:'Cierto',a:'Comparativo',t:'La hoja COMPARATIVO compara 2025 y 2026 con bases distintas',x:'2025 toma la fila INGRESOS de otro libro (con impuesto al consumo y otros), 2026 solo las ventas. La hoja muestra −14,0% en ingresos; la caída real es −4,3%. El margen comparable sí baja: de $502,6 M a $372,5 M (−25,9%).',r:'Vincular 2025 a la misma fila de ventas y quitar el vínculo a un libro externo.',s:'COMPARATIVO',cell:'C22'},
- {p:'Medio',c:'Cierto',a:'Fórmulas',t:'Quince acumulados de RESTAURANTE suman solo de enero a mayo',x:'Ingresos, gastos, mano de obra, depreciación, ICA y otros usan SUM(B:F), mientras alimentos y horas extra suman a noviembre. El acumulado de ingresos dice $1.500,4 M; el real es $3.218,6 M. La columna 2025 está digitada a mano.',r:'Unificar las fórmulas a SUM(B:M) y vincular 2025 al libro del año anterior.',s:'RESTAURANTE',cell:'N4'},
- {p:'Bajo',c:'Cierto',a:'Fórmulas',t:'Otros errores de vínculo en el libro',x:'Menaje de agosto en GENERAL toma la fila de papelería; acueducto de mayo, junio y noviembre no está vinculado ($9,6 M fuera); la mano de obra de ADMIN en marzo está digitada; el ICA total está en ADMIN y también en cada sede ($28,8 M doble si se suman las partes); la renta del 35% se calcula mes a mes y da renta negativa en meses con pérdida.',r:'Pasar el libro por una revisión de vínculos y dejar una hoja de control con cuadres automáticos.',s:'GENERAL',cell:'I23'},
  {p:'Bajo',c:'Probable',a:'Administración',t:'El prorrateo de IVA es el 34% del gasto de administración',x:'$173,9 M de IVA no descontable. Es probable que una parte venga de compras de la obra, que deberían ir al costo del proyecto y no al gasto del restaurante.',r:'Revisar con el contador la base del prorrateo y llevar a la obra el IVA que le corresponde.',s:'ADMIN',cell:'N27'}
 ];
 const PLAN=[
@@ -494,7 +491,7 @@ const PLAN=[
  ['Este mes','Propinas: cuenta por pagar a terceros, conciliación de lo recaudado contra lo repartido en 2026.'],
  ['Diciembre','Compras de alimentos por sede, inventario físico de cierre y costeo de las 20 recetas que más venden.'],
  ['Enero','Plan de turnos por sede con la jornada de 42 horas, revisión de planta de la 58 y meta de horas extra.'],
- ['Enero','Reparar el Excel: acumulados, vínculos, bases del comparativo y hoja de cuadres.'],
+ ['Enero','Cerrar pendientes del Excel: mano de obra de marzo en ADMIN, propinas en ingresos y hoja de cuadres.'],
  ['Primer trimestre','Conciliación de fuentes y usos de la obra, y definición contable de los $3.626,8 M de cuentas personales.']];
 const PR=['Todos','Crítico','Alto','Medio','Bajo'];let hzF='Todos';
 function renderHZ(){
@@ -508,23 +505,18 @@ $('#hz').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!
 /* ---------- Excel ---------- */
 const FL={};
 const fl=(s,cells,t)=>cells.forEach(c=>FL[s+'!'+c]=t);
-fl('RESTAURANTE',['N4','N5','N7','N9','N11','N14','N15','N22','N27','N29','N30'],'Acumulado parcial: la fórmula suma solo enero a mayo (B:F).');
-fl('RESTAURANTE',['N17'],'Acumulado parcial: suma solo enero a agosto (B:I).');fl('RESTAURANTE',['N21'],'Acumulado parcial: suma enero a octubre (B:K).');fl('RESTAURANTE',['N23'],'Acumulado parcial: suma enero a julio (B:H).');fl('RESTAURANTE',['N28'],'Acumulado parcial: suma enero a junio (B:G).');
-fl('RESTAURANTE',['O4','O5','O9','O33','O35'],'Valor de 2025 digitado a mano, sin vínculo ni periodo verificable.');
+fl('RESTAURANTE',['O4','O5','O9'],'Valor de 2025 digitado a mano: corresponde a enero-mayo de 2025, no a enero-noviembre.');
 fl('RESTAURANTE',['B11','C11','D11','F11','G11','H11','I11','J11','K11','L11'],'Mano de obra armada con sumas de constantes digitadas, sin vínculo a nómina.');
 fl('RESTAURANTE',['N10'],'Compras de alimentos: 49,8% de las ventas del restaurante.');
 fl('GENERAL',['I5','K5','L5'],'El total de ingresos suma hasta la fila 8 y deja fuera las propinas del mes.');
 fl('GENERAL',['H43','I43','J43','K43','L43'],'Gastos de obra sin vincular de julio en adelante ($401,3 M en la hoja OBRA).');
 fl('GENERAL',['N9','N40'],'Propinas: $215,1 M como ingreso frente a $83,9 M pagados.');
 fl('GENERAL',['N45','N47'],'Utilidad que mezcla la obra (solo enero a junio) con la operación.');
-fl('GENERAL',['I23'],'Menaje de agosto toma la fila de papelería de RESTAURANTE (I23).');
-fl('GENERAL',['F16','G16','L16'],'Acueducto sin vincular: RESTAURANTE tiene valor para este mes.');
 fl('58',['B10','C10','D10','E10','F10','G10','H10','I10','J10','K10','L10'],'Compras de alimentos copiadas de la sede 122: cada sede carga el 50%.');
-fl('ADMIN',['D13'],'Valor digitado; los demás meses usan fórmula.');fl('ADMIN',['N29'],'ICA total de la empresa; las sedes también registran ICA.');fl('ADMIN',['N27'],'Prorrateo de IVA: 34% del gasto de administración.');
+fl('ADMIN',['D13'],'Valor digitado; los demás meses usan fórmula.');fl('ADMIN',['N27'],'Prorrateo de IVA: 34% del gasto de administración.');
 fl('HORAS EXTRA',['I42','K42','L42'],'No cuadra con las horas extra registradas en RESTAURANTE para el mes.');fl('HORAS EXTRA',['M42'],'Noviembre sin detalle por trabajador; RESTAURANTE registra $14,6 M.');
 fl('VENTAS',['G30'],'Restaurante 122, noviembre 2026: −19,8% frente a 2025.');fl('VENTAS',['K3'],'La variación se calcula como 1 − 2025/2026; lo usual es 2026/2025 − 1.');
-fl('COMPARATIVO',['C22','C23','C24','C25','C26','C27','C29','C30','C31','C32','C33','C34'],'Ingresos 2025 vinculados a la fila INGRESOS de otro libro; 2026 usa solo ventas.');
-fl('OBRA',['B105'],'Repite el total de costos (B104): no es un control independiente de pagos.');fl('OBRA',['T115'],'Pagos hechos desde el restaurante: $5.958,3 M desde 2023.');fl('OBRA',['T117'],'Cuentas personales: $3.626,8 M sin clasificación como aporte o préstamo.');
+fl('OBRA',['T115'],'Pagos hechos desde el restaurante: $5.958,3 M desde 2023.');fl('OBRA',['T117'],'Cuentas personales: $3.626,8 M sin clasificación como aporte o préstamo.');
 const xl={sheet:'RESTAURANTE',sel:null,q:''};
 const L=n=>{let s='';n++;while(n){const m=(n-1)%26;s=String.fromCharCode(65+m)+s;n=Math.floor((n-1)/26)}return s};
 function renderXL(){
